@@ -1,0 +1,73 @@
+question,article,file,page,split,type,expected_method
+What does Article 21 protect?,21,constitution_of_india.pdf,42,dev,article,keyword
+What does Article 14 guarantee?,14,constitution_of_india.pdf,37,dev,article,keyword
+What is Article 32 about?,32,constitution_of_india.pdf,50,dev,article,keyword
+Article 370,370,constitution_of_india.pdf,263,dev,article,keyword
+What does Article 51A say?,51A,constitution_of_india.pdf,56,dev,article,keyword
+What is Article 356 used for?,356,constitution_of_india.pdf,243,dev,article,keyword
+What does Article 17 abolish?,17,constitution_of_india.pdf,40,dev,article,keyword
+What does Article 324 say about elections?,324,constitution_of_india.pdf,218,dev,article,keyword
+Can the President dissolve the Lok Sabha?,85,constitution_of_india.pdf,71,dev,concept,vector
+Who appoints the Chief Justice of India?,124,constitution_of_india.pdf,88,dev,concept,vector
+What is the minimum age to become President of India?,58,constitution_of_india.pdf,59,dev,concept,vector
+How is the Vice-President elected?,66,constitution_of_india.pdf,61,dev,concept,vector
+At what age does a Supreme Court judge retire?,124,constitution_of_india.pdf,88,dev,concept,vector
+Can a person be arrested without being told the reasons?,22,constitution_of_india.pdf,42,dev,concept,vector
+What is the minimum age to contest Lok Sabha elections?,84,constitution_of_india.pdf,70,dev,concept,vector
+Who can proclaim a national emergency?,352,constitution_of_india.pdf,240,dev,concept,vector
+Is education a fundamental right for children?,21A,constitution_of_india.pdf,42,dev,concept,vector
+Can a person be punished twice for the same offence?,20,constitution_of_india.pdf,42,dev,concept,vector
+Who appoints the Attorney General of India?,76,constitution_of_india.pdf,66,dev,concept,vector
+Can the Governor make laws when the Assembly is not in session?,213,constitution_of_india.pdf,128,dev,concept,vector
+What is the official language of the Union?,343,constitution_of_india.pdf,235,dev,concept,hybrid
+What is a Money Bill?,110,constitution_of_india.pdf,81,dev,keyword,hybrid
+Who audits the accounts of the Union and the States?,148,constitution_of_india.pdf,99,dev,concept,vector
+What does the Constitution say about a uniform civil code?,44,constitution_of_india.pdf,54,dev,keyword,hybrid
+How many members can the Council of States have?,80,constitution_of_india.pdf,67,dev,concept,vector
+Can minorities run their own educational institutions?,30,constitution_of_india.pdf,46,dev,concept,vector
+Freedom of religion,25,constitution_of_india.pdf,45,dev,keyword,hybrid
+Art 19 vs 21,19;21,constitution_of_india.pdf,40;42,dev,comparison,decompose
+Compare Article 14 and Article 15,14;15,constitution_of_india.pdf,37;37,dev,comparison,decompose
+What is the difference between the Lok Sabha and the Rajya Sabha duration?,83,constitution_of_india.pdf,70,dev,comparison,decompose
+Who won IPL 2020?,NONE,,,dev,not_found,
+What is the capital of France?,NONE,,,dev,not_found,
+What is the penalty for murder in India?,NONE,,,dev,not_found,
+Who is the current Prime Minister of India?,NONE,,,dev,not_found,
+What is the speed of light?,NONE,,,dev,not_found,
+What is Article 226?,226,constitution_of_india.pdf,135,test,article,keyword
+What does Article 16 say about public employment?,16,constitution_of_india.pdf,39,test,article,keyword
+What is Article 360?,360,constitution_of_india.pdf,249,test,article,keyword
+What does Article 300A protect?,300A,constitution_of_india.pdf,201,test,article,keyword
+Can Parliament make laws to implement international agreements?,253,constitution_of_india.pdf,179,test,concept,vector
+What is the procedure for impeachment of the President?,61,constitution_of_india.pdf,60,test,concept,vector
+Must every State have Panchayats?,243B,constitution_of_india.pdf,150,test,concept,vector
+Can the Governor reserve a Bill for the President's consideration?,200,constitution_of_india.pdf,122,test,concept,vector
+Which court decides disputes between the Centre and a State?,131,constitution_of_india.pdf,92,test,concept,vector
+Who commands the armed forces of India?,53,constitution_of_india.pdf,57,test,concept,vector
+What is the difference between Article 123 and Article 213?,123;213,constitution_of_india.pdf,87;128,test,comparison,decompose
+Who appoints the Prime Minister?,75,constitution_of_india.pdf,65,test,concept,vector
+What is the GDP of India?,NONE,,,test,not_found,
+How do I apply for a passport?,NONE,,,test,not_found,
+Who is the President of the United States?,NONE,,,test,not_found,
+Who appoints the Attorney General and what is the minimum age to become President?,76;58,constitution_of_india.pdf,66;59,dev,multipart,decompose
+What is the term of the Lok Sabha and how is the Vice-President elected?,83;66,constitution_of_india.pdf,70;61,dev,multipart,decompose
+Who appoints the Governor and what is the Governor's term of office?,155;156,constitution_of_india.pdf,101;101,test,multipart,decompose
+Can a person be arested without being told the reasons?,22,constitution_of_india.pdf,42,dev,typo,vector
+Who apoints the Chief Justice of India?,124,constitution_of_india.pdf,88,dev,typo,hybrid
+What is the fundmental right to equlity?,14,constitution_of_india.pdf,37,dev,typo,vector
+What is the minimum age to contest Lok Sabha electons?,84,constitution_of_india.pdf,70,dev,typo,vector
+What is the right to constituional remedies?,32,constitution_of_india.pdf,50,test,typo,vector
+Freedm of religion,25,constitution_of_india.pdf,45,test,typo,hybrid
+Who appoints the Comptroler and Auditor General?,148,constitution_of_india.pdf,99,test,typo,hybrid
+What does the US Constitution say about freedom of speech?,NONE,,,dev,not_found,
+Article 999,NONE,,,dev,not_found,keyword
+What does Article 400 say?,NONE,,,dev,not_found,keyword
+What does the Second Amendment of the US Constitution guarantee?,NONE,,,dev,not_found,
+Which Indian state has the highest population?,NONE,,,dev,not_found,
+What does the Constitution of Pakistan say about the President?,NONE,,,test,not_found,
+What is the punishment for theft under the Indian Penal Code?,NONE,,,test,not_found,
+Hello!,NONE,,,dev,chitchat,none
+"Thanks, that helps",NONE,,,dev,chitchat,none
+Who are you?,NONE,,,dev,chitchat,none
+Good morning,NONE,,,test,chitchat,none
+What can you do?,NONE,,,test,chitchat,none

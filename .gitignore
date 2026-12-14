@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.pytest_cache/
+cache/
+.venv/
+data/uploads/
+data/collections/
+data/feedback.jsonl

@@ -1,0 +1,31 @@
+question,file,page,split,route
+What is the minimum attendance needed to sit for the end semester exam?,sample_attendance.pdf,1,dev,vector
+How much is the condonation fee?,sample_attendance.pdf,1,dev,hybrid
+What does clause 1.4 say?,sample_attendance.pdf,1,dev,bm25
+Attendance for CS-302,sample_attendance.pdf,1,dev,bm25
+Medical leave certificate,sample_attendance.pdf,2,dev,hybrid
+How many days of on-duty leave are allowed for sports events per semester?,sample_attendance.pdf,2,dev,vector
+Proxy attendance punishment,sample_attendance.pdf,2,dev,hybrid
+What is the penalty under clause 9.4?,sample_attendance.pdf,2,dev,bm25
+Why is a student detained when attendance falls below 65 percent?,sample_attendance.pdf,1,dev,vector
+Grading scale,sample_exams.pdf,1,dev,hybrid
+Is HU-101 mandatory for the degree?,sample_exams.pdf,1,dev,bm25
+What is the minimum CGPA to receive the degree?,sample_exams.pdf,1,dev,hybrid
+Re-evaluation fee Rs 1000,sample_exams.pdf,2,dev,bm25
+How can a student appeal marks after results are declared?,sample_exams.pdf,2,dev,vector
+Supplementary exam timing,sample_exams.pdf,2,dev,hybrid
+Maximum duration to complete a four year programme,sample_exams.pdf,2,dev,hybrid
+Hostel security deposit,sample_hostel.txt,1,dev,hybrid
+What is the hostel fee of Rs 42000 for?,sample_hostel.txt,1,dev,bm25
+What time must students return to the hostel in the evening?,sample_hostel.txt,1,dev,vector
+Visitors room timing,sample_hostel.txt,1,dev,hybrid
+Which electrical appliances are not allowed in hostel rooms?,sample_hostel.txt,2,dev,hybrid
+Fine for smoking,sample_hostel.txt,2,dev,hybrid
+How many absences are excused for medical reasons?,sample_attendance.pdf,2,test,hybrid
+What happens to a student who has backlogs in more than four courses?,sample_exams.pdf,2,test,vector
+Lab attendance for CS-302 in percent,sample_attendance.pdf,1,test,bm25
+Who handles disputed attendance cases,sample_attendance.pdf,2,test,hybrid
+How are mid semester test marks counted?,sample_exams.pdf,1,test,hybrid
+Is a room change allowed after the first two weeks of the semester?,sample_hostel.txt,2,test,vector
+Mess charges per month,sample_hostel.txt,1,test,hybrid
+Where do I write complaints about food?,sample_hostel.txt,2,test,hybrid

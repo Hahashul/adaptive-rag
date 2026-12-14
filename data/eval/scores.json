@@ -1,0 +1,1597 @@
+{
+  "dev": {
+    "vector": {
+      "hit@5": 0.8333333333333334,
+      "mrr": 0.6871031746031746,
+      "mean_ms": 16.334805555137184,
+      "p95_ms": 19.26880000246456
+    },
+    "bm25": {
+      "hit@5": 0.75,
+      "mrr": 0.6875,
+      "mean_ms": 2.376613888878233,
+      "p95_ms": 4.05999999929918
+    },
+    "hybrid": {
+      "hit@5": 0.8888888888888888,
+      "mrr": 0.7717592592592593,
+      "mean_ms": 19.72738611241059,
+      "p95_ms": 23.142600002756808
+    },
+    "adaptive": {
+      "hit@5": 0.8888888888888888,
+      "mrr": 0.7712962962962963,
+      "mean_ms": 18.08106388873259,
+      "p95_ms": 41.90080000262242
+    },
+    "adaptive_vs_best_fixed": {
+      "best_fixed": "hybrid",
+      "best_fixed_hit@5": 0.8888888888888888,
+      "best_fixed_mrr": 0.7717592592592593,
+      "adaptive_hit@5": 0.8888888888888888,
+      "adaptive_mrr": 0.7712962962962963,
+      "oracle_hit@5": 0.8888888888888888,
+      "oracle_mrr": 0.8095238095238095
+    },
+    "by_type": {
+      "article": {
+        "n": 8,
+        "vector": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "concept": {
+        "n": 16,
+        "vector": 0.875,
+        "bm25": 0.6875,
+        "hybrid": 0.875,
+        "adaptive": 0.875
+      },
+      "keyword": {
+        "n": 3,
+        "vector": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "comparison": {
+        "n": 3,
+        "vector": 0.3333333333333333,
+        "bm25": 0.6666666666666666,
+        "hybrid": 1.0,
+        "adaptive": 0.6666666666666666
+      },
+      "multipart": {
+        "n": 2,
+        "vector": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "typo": {
+        "n": 4,
+        "vector": 0.5,
+        "bm25": 0.25,
+        "hybrid": 0.5,
+        "adaptive": 0.75
+      }
+    },
+    "router_accuracy": {
+      "accuracy": 0.7317073170731707,
+      "n": 41,
+      "correct": 30,
+      "by_expected": {
+        "keyword": {
+          "n": 10,
+          "correct": 10
+        },
+        "vector": {
+          "n": 18,
+          "correct": 8
+        },
+        "hybrid": {
+          "n": 5,
+          "correct": 4
+        },
+        "decompose": {
+          "n": 5,
+          "correct": 5
+        },
+        "none": {
+          "n": 3,
+          "correct": 3
+        }
+      },
+      "note": "Agreement with hand-written labels, not retrieval quality. Labels were set by question shape before looking at results and the router was not tuned to them; most misses are short conceptual questions labelled vector that the router sends to hybrid by design."
+    },
+    "per_question": [
+      {
+        "question": "What does Article 21 protect?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.0304999998188578,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 14 guarantee?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.089699999487493,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is Article 32 about?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 1.5944999977364205,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Article 370",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.6702999962726608,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 51A say?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 2,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.6651000007404946,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is Article 356 used for?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 2,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.185299999837298,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 17 abolish?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 1.4482999977190048,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 324 say about elections?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.2802999956184067,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can the President dissolve the Lok Sabha?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 2,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 21.745400001236703,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Who appoints the Chief Justice of India?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 6,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 19.75069999753032,
+        "rank": null,
+        "hit": false
+      },
+      {
+        "question": "What is the minimum age to become President of India?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 6,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 17.866000001959037,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "How is the Vice-President elected?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 22.684199997456744,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "At what age does a Supreme Court judge retire?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 19.14290000422625,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can a person be arrested without being told the reasons?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 19.115700000838842,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the minimum age to contest Lok Sabha elections?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 4,
+          "bm25": null,
+          "hybrid": 5,
+          "adaptive": 5
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": "What is the minimum age to contests Lok Sabha elections?",
+        "ms": 22.896499998751096,
+        "rank": 5,
+        "hit": true
+      },
+      {
+        "question": "Who can proclaim a national emergency?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 8,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 23.204199998872355,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Is education a fundamental right for children?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 17.927200002304744,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can a person be punished twice for the same offence?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 21.85079999617301,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Who appoints the Attorney General of India?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 20.433600002434105,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can the Governor make laws when the Assembly is not in session?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 5,
+          "bm25": 1,
+          "hybrid": 2,
+          "adaptive": 5
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 16.7211000007228,
+        "rank": 5,
+        "hit": true
+      },
+      {
+        "question": "What is the official language of the Union?",
+        "type": "concept",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 2,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 21.972299997287337,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is a Money Bill?",
+        "type": "keyword",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 3,
+          "bm25": 2,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.043600000964943,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Who audits the accounts of the Union and the States?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 17.910800001118332,
+        "rank": null,
+        "hit": false
+      },
+      {
+        "question": "What does the Constitution say about a uniform civil code?",
+        "type": "keyword",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 15.72939999459777,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "How many members can the Council of States have?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 2,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 23.29660000395961,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can minorities run their own educational institutions?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.802599995979108,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Freedom of religion",
+        "type": "keyword",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 4,
+          "bm25": 2,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 20.640099995944183,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Art 19 vs 21",
+        "type": "comparison",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": null,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "compares two things, so each side is retrieved separately and merged",
+        "confidence": 0.9,
+        "corrected_query": null,
+        "ms": 2.0036999994772486,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Compare Article 14 and Article 15",
+        "type": "comparison",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "compares two things, so each side is retrieved separately and merged",
+        "confidence": 0.9,
+        "corrected_query": "Compared Article 14 and Article 15",
+        "ms": 9.720800000650343,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the difference between the Lok Sabha and the Rajya Sabha duration?",
+        "type": "comparison",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": 7,
+          "bm25": null,
+          "hybrid": 4,
+          "adaptive": 6
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "compares two things, so each side is retrieved separately and merged",
+        "confidence": 0.9,
+        "corrected_query": null,
+        "ms": 54.45760000293376,
+        "rank": 6,
+        "hit": false
+      },
+      {
+        "question": "Who won IPL 2020?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "contains an exact term or number, so keyword search",
+        "confidence": 0.85,
+        "corrected_query": null,
+        "ms": 1.1983000003965572,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What is the capital of France?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.06869999563787,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What is the penalty for murder in India?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 24.098900001263246,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Who is the current Prime Minister of India?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 19.279699998151045,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What is the speed of light?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "What is the speed of lighting?",
+        "ms": 23.23389999946812,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Who appoints the Attorney General and what is the minimum age to become President?",
+        "type": "multipart",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "several questions in one, so each is retrieved separately and merged",
+        "confidence": 0.85,
+        "corrected_query": null,
+        "ms": 41.90080000262242,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the term of the Lok Sabha and how is the Vice-President elected?",
+        "type": "multipart",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": 1,
+          "bm25": 3,
+          "hybrid": 1,
+          "adaptive": 2
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "several questions in one, so each is retrieved separately and merged",
+        "confidence": 0.85,
+        "corrected_query": null,
+        "ms": 36.334100004751235,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Can a person be arested without being told the reasons?",
+        "type": "typo",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 2,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": "Can a person be arrested without being told the reasons?",
+        "ms": 24.6398000017507,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Who apoints the Chief Justice of India?",
+        "type": "typo",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 7,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "Who appoints the Chief Justice of India?",
+        "ms": 25.639699997555,
+        "rank": null,
+        "hit": false
+      },
+      {
+        "question": "What is the fundmental right to equlity?",
+        "type": "typo",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "What is the fundamental right to equality?",
+        "ms": 32.48790000361623,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the minimum age to contest Lok Sabha electons?",
+        "type": "typo",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 4,
+          "bm25": 8,
+          "hybrid": 3,
+          "adaptive": 5
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": "What is the minimum age to contests Lok Sabha elections?",
+        "ms": 29.03620000142837,
+        "rank": 5,
+        "hit": true
+      },
+      {
+        "question": "What does the US Constitution say about freedom of speech?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 17.49040000140667,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Article 999",
+        "type": "not_found",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.12350000179139897,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What does Article 400 say?",
+        "type": "not_found",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.09139999747276306,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What does the Second Amendment of the US Constitution guarantee?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 15.24710000376217,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Which Indian state has the highest population?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "Which Indian state has the higher population?",
+        "ms": 23.81240000249818,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Hello!",
+        "type": "chitchat",
+        "expected_method": "none",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "none",
+        "strategy": "none",
+        "reason": "greeting or small talk, nothing to look up",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.023500004317611456,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Thanks, that helps",
+        "type": "chitchat",
+        "expected_method": "none",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "none",
+        "strategy": "none",
+        "reason": "greeting or small talk, nothing to look up",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.023399996280204505,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Who are you?",
+        "type": "chitchat",
+        "expected_method": "none",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "none",
+        "strategy": "none",
+        "reason": "greeting or small talk, nothing to look up",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.01979999797185883,
+        "rank": null,
+        "hit": null
+      }
+    ],
+    "router": {
+      "unruled": 19,
+      "llm_calls": 0
+    },
+    "not_found": {
+      "accuracy": 1.0,
+      "n": 10
+    }
+  },
+  "test": {
+    "vector": {
+      "hit@5": 0.8125,
+      "mrr": 0.7152777777777778,
+      "mean_ms": 18.01749999913227,
+      "p95_ms": 23.672900002566166
+    },
+    "bm25": {
+      "hit@5": 0.9375,
+      "mrr": 0.7916666666666666,
+      "mean_ms": 2.2076687500884873,
+      "p95_ms": 3.3889999976963736
+    },
+    "hybrid": {
+      "hit@5": 0.9375,
+      "mrr": 0.8020833333333334,
+      "mean_ms": 20.865943749868165,
+      "p95_ms": 25.70980000018608
+    },
+    "adaptive": {
+      "hit@5": 0.9375,
+      "mrr": 0.8125,
+      "mean_ms": 17.512487500425777,
+      "p95_ms": 39.707399999315385
+    },
+    "adaptive_vs_best_fixed": {
+      "best_fixed": "hybrid",
+      "best_fixed_hit@5": 0.9375,
+      "best_fixed_mrr": 0.8020833333333334,
+      "adaptive_hit@5": 0.9375,
+      "adaptive_mrr": 0.8125,
+      "oracle_hit@5": 0.9375,
+      "oracle_mrr": 0.90625
+    },
+    "by_type": {
+      "article": {
+        "n": 4,
+        "vector": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "concept": {
+        "n": 7,
+        "vector": 0.8571428571428571,
+        "bm25": 0.8571428571428571,
+        "hybrid": 0.8571428571428571,
+        "adaptive": 0.8571428571428571
+      },
+      "comparison": {
+        "n": 1,
+        "vector": 0.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "multipart": {
+        "n": 1,
+        "vector": 1.0,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      },
+      "typo": {
+        "n": 3,
+        "vector": 0.6666666666666666,
+        "bm25": 1.0,
+        "hybrid": 1.0,
+        "adaptive": 1.0
+      }
+    },
+    "router_accuracy": {
+      "accuracy": 0.6666666666666666,
+      "n": 18,
+      "correct": 12,
+      "by_expected": {
+        "keyword": {
+          "n": 4,
+          "correct": 4
+        },
+        "vector": {
+          "n": 8,
+          "correct": 2
+        },
+        "decompose": {
+          "n": 2,
+          "correct": 2
+        },
+        "hybrid": {
+          "n": 2,
+          "correct": 2
+        },
+        "none": {
+          "n": 2,
+          "correct": 2
+        }
+      },
+      "note": "Agreement with hand-written labels, not retrieval quality. Labels were set by question shape before looking at results and the router was not tuned to them; most misses are short conceptual questions labelled vector that the router sends to hybrid by design."
+    },
+    "per_question": [
+      {
+        "question": "What is Article 226?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 1.786000000720378,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 16 say about public employment?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 2.2071999992476776,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is Article 360?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 1.797400000214111,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does Article 300A protect?",
+        "type": "article",
+        "expected_method": "keyword",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "bm25",
+        "strategy": "keyword",
+        "reason": "names an article number, so exact keyword search finds it",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 3.15509999927599,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can Parliament make laws to implement international agreements?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "Can Parliament make laws to implemented international agreements?",
+        "ms": 33.4184000021196,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the procedure for impeachment of the President?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 24.17789999890374,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Must every State have Panchayats?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "Most every State have Panchayats?",
+        "ms": 29.334300001210067,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Can the Governor reserve a Bill for the President's consideration?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 2,
+          "bm25": 1,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 18.50890000059735,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Which court decides disputes between the Centre and a State?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 2,
+          "bm25": 3,
+          "hybrid": 1,
+          "adaptive": 2
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 21.604200002911966,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Who commands the armed forces of India?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 19.42090000375174,
+        "rank": null,
+        "hit": false
+      },
+      {
+        "question": "What is the difference between Article 123 and Article 213?",
+        "type": "comparison",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": null,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "compares two things, so each side is retrieved separately and merged",
+        "confidence": 0.9,
+        "corrected_query": null,
+        "ms": 2.0585000020219013,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Who appoints the Prime Minister?",
+        "type": "concept",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 1,
+          "bm25": 1,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.369600002188236,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What is the GDP of India?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.110999997588806,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "How do I apply for a passport?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "How do I apply for a passports?",
+        "ms": 27.312999998684973,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Who is the President of the United States?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.977300002006814,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Who appoints the Governor and what is the Governor's term of office?",
+        "type": "multipart",
+        "expected_method": "decompose",
+        "ranks": {
+          "vector": 1,
+          "bm25": 3,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "compare",
+        "strategy": "decompose",
+        "reason": "several questions in one, so each is retrieved separately and merged",
+        "confidence": 0.85,
+        "corrected_query": null,
+        "ms": 39.707399999315385,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "What is the right to constituional remedies?",
+        "type": "typo",
+        "expected_method": "vector",
+        "ranks": {
+          "vector": 9,
+          "bm25": 1,
+          "hybrid": 3,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "What is the right to constitutional remedies?",
+        "ms": 24.529699992854148,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "Freedm of religion",
+        "type": "typo",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 3,
+          "bm25": 2,
+          "hybrid": 2,
+          "adaptive": 2
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": "Freedom of religion",
+        "ms": 21.238699999230448,
+        "rank": 2,
+        "hit": true
+      },
+      {
+        "question": "Who appoints the Comptroler and Auditor General?",
+        "type": "typo",
+        "expected_method": "hybrid",
+        "ranks": {
+          "vector": 1,
+          "bm25": 2,
+          "hybrid": 1,
+          "adaptive": 1
+        },
+        "method": "hybrid",
+        "strategy": "hybrid",
+        "reason": "no clear signal, so blend keyword and meaning search",
+        "confidence": 0.4,
+        "corrected_query": null,
+        "ms": 18.885600002249703,
+        "rank": 1,
+        "hit": true
+      },
+      {
+        "question": "What does the Constitution of Pakistan say about the President?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 15.942699996230658,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What is the punishment for theft under the Indian Penal Code?",
+        "type": "not_found",
+        "expected_method": null,
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "vector",
+        "strategy": "vector",
+        "reason": "a long question about a concept, so meaning-based search",
+        "confidence": 0.75,
+        "corrected_query": null,
+        "ms": 20.745599998917896,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "Good morning",
+        "type": "chitchat",
+        "expected_method": "none",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "none",
+        "strategy": "none",
+        "reason": "greeting or small talk, nothing to look up",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.02359999780310318,
+        "rank": null,
+        "hit": null
+      },
+      {
+        "question": "What can you do?",
+        "type": "chitchat",
+        "expected_method": "none",
+        "ranks": {
+          "vector": null,
+          "bm25": null,
+          "hybrid": null,
+          "adaptive": null
+        },
+        "method": "none",
+        "strategy": "none",
+        "reason": "greeting or small talk, nothing to look up",
+        "confidence": 0.95,
+        "corrected_query": null,
+        "ms": 0.027199996111448854,
+        "rank": null,
+        "hit": null
+      }
+    ],
+    "not_found": {
+      "accuracy": 1.0,
+      "n": 5
+    },
+    "router": {
+      "unruled": 14,
+      "llm_calls": 0
+    }
+  }
+}
