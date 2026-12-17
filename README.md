@@ -144,7 +144,7 @@ docs/                screenshots, demo script, viva questions
 
 ## Limits
 
-- The sentence check is strict and imperfect. It often rejects a correct answer that the model paraphrased or introduced in its own words, and the app then shows "not found". It can also pass a false sentence that is worded almost like the source.
+- The sentence check is strict and imperfect. It can reject a correct answer that the model paraphrased heavily, and the app then shows "not found". It can also pass a false sentence that is worded almost like the source.
 - Evaluation is on one document with questions written for this project. There is no evaluation for uploaded files.
 - No OCR: scanned PDFs are rejected.
 - A typo that is itself a real word in the document (e.g. "Governer") is not corrected.

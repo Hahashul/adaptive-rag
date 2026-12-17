@@ -8,6 +8,7 @@ import math
 import re
 
 from rag.answer import cited_in
+from rag.articles import citation
 
 NLI_MODEL = "cross-encoder/nli-deberta-v3-xsmall"
 THRESHOLD = 0.5  # fixed in advance (not tuned on the labelled set)
@@ -68,6 +69,26 @@ def _literal(sent: str, text: str) -> bool:
     return len(sent.split()) <= 3 and bool(re.search(r"\d", sent)) and norm(sent) in norm(text)
 
 
+_SOURCE = r"(?:(?:article|section|clause|rule)\s+[\w.()]+|(?:the|this)\s+(?:[\w-]+\s+){0,3}?(?:constitution|document|rules?|rulebook|text|handbook|policy|guide))"
+_LEADS = [(re.compile(p, re.I), r) for p, r in (
+    (r"^(?:however|also|additionally|in addition|furthermore)\s*,\s*", ""),
+    (r"^according to [^,]{1,80},\s*", ""),
+    (rf"^{_SOURCE}\s+(?:states|says|provides|specifies|notes)(?:\s+that)?\s*[:,]?\s*", ""),
+    (rf"^{_SOURCE}\s+requires?\s+(\w+)\s+to\s+", r"\1 must "),
+    (r",?\s+according to [^,.]{1,80}(?=\W*$)", ""),
+)]
+
+
+def _unframed(sent: str) -> tuple[str, set[str]]:
+    """(the claim without its introduction, numbers that introduction named). NLI scores "X" 0.99 and
+    "Article 21 states that X" 0.001, so the claim is also tried alone, on passages that carry those numbers."""
+    claim = sent
+    for pattern, repl in _LEADS:
+        claim = pattern.sub(repl, claim)
+    nums = lambda s: {w for w in _WORD.findall(s.lower()) if any(ch.isdigit() for ch in w)}
+    return claim.strip(' "\u201c\u201d'), nums(sent) - nums(claim)
+
+
 def windows(text: str) -> list[tuple[int, int]]:
     """(start, end) of every sentence and every pair of neighbouring sentences in a chunk."""
     spans = [(m.start(), m.end()) for m in _SENT.finditer(text) if m.group().strip()]
@@ -90,6 +111,11 @@ def verify(answer: str, chunks: list[dict], entail=None, threshold: float = THRE
             continue
         exact = [float(_literal(sent, c["text"][s:e])) for c, s, e in best]
         scores = exact if any(exact) else entail([(c["text"][s:e], sent) for c, s, e in best])
+        claim, named = _unframed(sent)
+        if claim != sent and not any(exact):
+            ok = [j for j, (c, _, _) in enumerate(best) if named <= set(_WORD.findall(f"{citation(c)} {c['file']} {c['text']}".lower()))]
+            for j, x in zip(ok, entail([(best[j][0]["text"][best[j][1]:best[j][2]], claim) for j in ok]) if ok else []):
+                scores[j] = max(scores[j], x)
         i = max(range(len(best)), key=scores.__getitem__)
         c, s, e = best[i]
         out.append({"sentence": sent, "supported": scores[i] >= threshold, "score": round(scores[i], 3),

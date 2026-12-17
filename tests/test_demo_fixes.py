@@ -148,3 +148,34 @@ def test_10_false_article_premises_are_answered_from_the_text_without_a_model(mo
 ])
 def test_10_other_questions_get_no_shortcut(q):
     assert pipeline.article_answer(type("Ix", (), {"chunks": ART})(), q) is None
+
+
+# The real local NLI model: the bug was how it scores framed sentences, so a fake would prove nothing.
+A21 = chunk_(0, "c.pdf", "No person shall be deprived of his life or personal liberty except according to procedure established by law.", article="21", part="III")
+R24 = chunk_(1, "rulebook_2024.txt", "1. Attendance Students need at least 65 percent attendance in each course to be allowed to take the final exam.", label="Section 1")
+R23 = chunk_(2, "rulebook_2023.txt", "1. Attendance Students must attend at least 75 percent of classes in every course to sit the final exam.", label="Section 1")
+C21, C24, C23 = "[Article 21, Part III, p.1]", "[rulebook_2024.txt, Section 1, p.1]", "[rulebook_2023.txt, Section 1, p.1]"
+
+
+@pytest.mark.parametrize("reply", [
+    f'Article 21 states that "{A21["text"]}" {C21}',
+    f"Article 21 states that no person shall be deprived of their life or personal liberty except according to procedure established by law {C21}.",
+    f"To take the final exam, students must have at least 65 percent attendance according to the 2024 rules {C24}.",
+    f"However, the 2023 rules require students to attend at least 75 percent of classes to sit for the exam {C23}.",
+    f"According to the 2024 rules, students need at least 65 percent attendance to take the final exam {C24}.",
+])
+def test_11_framed_correct_sentences_are_supported(reply):
+    assert all(s["supported"] for s in verify(reply, [A21, R24, R23])), reply
+
+
+@pytest.mark.parametrize("reply", [
+    f"To take the final exam, students must have at least 55 percent attendance according to the 2024 rules {C24}.",
+    f"According to the 2024 rules, students need at least 75 percent attendance to take the final exam {C24}.",
+    f"According to the 2024 rules, students must attend at least 75 percent of classes in every course to sit the final exam {C23}.",
+    f"However, the 2023 rules require students to attend at least 45 percent of classes to sit for the exam {C23}.",
+    f'Article 21 states that "Every person may be deprived of his life or personal liberty without any procedure established by law." {C21}',
+    f'Article 19 states that "{A21["text"]}" {C21}',
+    f"Article 21 does not state that {A21['text']} {C21}",
+])
+def test_11_framed_false_sentences_stay_unsupported(reply):
+    assert not any(s["supported"] for s in verify(reply, [A21, R24, R23])), reply
