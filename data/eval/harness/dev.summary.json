@@ -1,29 +1,29 @@
 {
   "llm_only": {
-    "n": 10,
-    "correct": 10,
+    "n": 46,
+    "correct": 36,
     "wrong": 0,
-    "made_up_citations": 20,
-    "citations": 20,
-    "correct_refusal": 0,
+    "made_up_citations": 71,
+    "citations": 71,
+    "correct_refusal": 10,
     "false_refusal": 0
   },
   "vector_rag": {
-    "n": 10,
-    "correct": 9,
-    "wrong": 0,
+    "n": 46,
+    "correct": 28,
+    "wrong": 1,
     "made_up_citations": 0,
-    "citations": 19,
-    "correct_refusal": 0,
-    "false_refusal": 1
+    "citations": 60,
+    "correct_refusal": 10,
+    "false_refusal": 7
   },
   "ours": {
-    "n": 10,
-    "correct": 9,
-    "wrong": 0,
+    "n": 46,
+    "correct": 30,
+    "wrong": 2,
     "made_up_citations": 0,
-    "citations": 23,
-    "correct_refusal": 0,
-    "false_refusal": 1
+    "citations": 66,
+    "correct_refusal": 10,
+    "false_refusal": 4
   }
 }

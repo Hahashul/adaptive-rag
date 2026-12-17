@@ -65,15 +65,15 @@ flowchart TD
 
 Adaptive routing **ties** the best fixed method (hybrid); it does not beat it on hit@5. It helps on typos (dev 0.75 vs 0.50) and is worse on dev comparison questions (0.67 vs 1.00).
 
-**End to end**, 10 dev questions, real Gemini:
+**End to end**, 46 dev questions (36 answerable, 10 unanswerable), real Gemini:
 
-| System | Correct | Wrong citations | Refused an answerable question |
-|---|---|---|---|
-| LLM alone | 10/10 | 20/20 | 0 |
-| Basic vector RAG | 9/10 | 0/19 | 1 |
-| This project | 9/10 | 0/23 | 1 |
+| System | Correct answers | Wrong answers | Refused an answerable question | Refused an unanswerable question | Wrong citations |
+|---|---|---|---|---|---|
+| LLM alone | 36/36 | 0 | 0 | 10/10 | 71/71 |
+| Basic vector RAG | 28/36 | 1 | 7 | 10/10 | 0/60 |
+| This project | 30/36 | 2 | 4 | 10/10 | 0/66 |
 
-This is a **tie with basic RAG**. The LLM alone often names the right article, but its page numbers were wrong for this PDF. The sample is small and has no unanswerable questions.
+Against basic RAG this is a **modest improvement**: 2 more correct and 3 fewer wrongful refusals, at the cost of 1 more wrong answer, on a small sample. The LLM alone knows the Constitution and names the right articles, but every page citation it gave was wrong for this PDF.
 
 **Checks on their own**, small hand-made sets:
 

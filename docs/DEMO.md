@@ -28,10 +28,10 @@ If you have extra time: **Compare** runs one question through all four search me
 Retrieval-augmented generation. First search the documents for relevant passages, then give only those passages to the language model and ask it to answer from them.
 
 **2. Why not just use ChatGPT?**
-ChatGPT may know the answer, but you can't verify where it came from, and it doesn't know your private files. In our 10-question test the LLM alone got all 10 right but all 20 of its citations were wrong for our PDF (mostly page numbers). Ours cited 23 times with no wrong citations.
+ChatGPT may know the answer, but you can't verify where it came from, and it doesn't know your private files. In our 46-question test the LLM alone got all 36 answerable questions right, but all 71 of its citations were wrong for our PDF. Ours cited 66 times with no wrong citations.
 
 **3. So is your system better than basic RAG?**
-Not on answer accuracy, in what we measured: both got 9/10 with no wrong citations. What we add is the retry, the sentence check, the contradiction warning and the trace. A larger test would be needed to claim more.
+Modestly, in what we measured: 30 correct out of 36 against 28, and 4 wrongful refusals against 7, but 2 wrong answers against 1. Both refused all 10 unanswerable questions. What we add is the retry, the sentence check, the contradiction warning and the trace. A larger test would be needed to claim more.
 
 **4. What makes it "adaptive"?**
 A router picks the search method per question: keyword for article numbers and exact terms, vector for long conceptual questions, hybrid when unsure, decompose for comparisons, and no search for greetings. It is mostly rules, so it is fast and explainable.
@@ -67,4 +67,4 @@ The main feature is checking an answer against its source: clickable sentences, 
 Parsing, embeddings, search, grading, sentence checks and contradiction detection run locally. Only the question and the retrieved passages go to Gemini to write the answer (and, for unclear questions, a routing call).
 
 **15. What are the limitations and what would you do next?**
-No OCR, one main evaluation document, a small comparison sample, and a sentence checker that can be fooled by near-identical wording with a wrong number. Next: OCR, a larger evaluation including unanswerable questions and other documents, and a number-aware sentence check.
+No OCR, one main evaluation document, a comparison on only 46 questions, and a sentence checker that can be fooled by near-identical wording with a wrong number. Next: OCR, a larger evaluation including other documents, and a number-aware sentence check.
