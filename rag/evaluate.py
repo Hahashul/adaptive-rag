@@ -27,7 +27,7 @@ FIXED = ("vector", "bm25", "hybrid")
 METHODS = FIXED + ("adaptive",)
 
 
-def load_questions(split: str, path=ROOT / "data" / "questions.csv") -> list[dict]:
+def load_questions(split: str, path=ROOT / "data" / "eval" / "questions.csv") -> list[dict]:
     """CSV columns: question, split, then article (e.g. 21 or 19;21 or NONE) or file+page as ground truth."""
     rows = []
     with open(path, encoding="utf-8") as f:

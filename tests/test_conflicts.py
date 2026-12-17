@@ -1,6 +1,5 @@
 from pathlib import Path
 
-import pytest
 
 from rag.conflicts import find_conflicts, numbers
 
@@ -75,7 +74,7 @@ def test_demo_rulebooks_with_the_real_local_models():
     from rag.search import search
 
     ix = build(chunk(extract_dir(DEMO)))
-    for row in csv.DictReader(open(DEMO / "questions.csv", encoding="utf-8")):
+    for row in csv.DictReader(open(DEMO.parents[1] / "eval" / "conflicts_questions.csv", encoding="utf-8")):
         got = find_conflicts(search(ix, row["question"], "hybrid", 5), row["question"])
         if row["set"] == "calib" or row["expect_conflict"] == "no":
             assert bool(got) == (row["expect_conflict"] == "yes"), (row["question"], [c["reason"] for c in got])

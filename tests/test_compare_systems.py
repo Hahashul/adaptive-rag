@@ -2,7 +2,6 @@ import importlib.util
 import json
 from pathlib import Path
 
-import pytest
 
 spec = importlib.util.spec_from_file_location("compare_systems", Path(__file__).resolve().parent.parent / "scripts" / "compare_systems.py")
 cs = importlib.util.module_from_spec(spec)

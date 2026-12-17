@@ -80,7 +80,7 @@ Your uploaded collections are your own files only: each is stored under `data/co
 
 ## Evaluation
 
-Hand-written Constitution questions in `data/questions.csv`, split into dev (49) and test (23). Ground truth is the article and PDF page, checked against the parsed PDF. Metrics: hit@5 (right chunk in top 5), MRR (how high it ranks), not-found accuracy, and mean time per question.
+Hand-written Constitution questions in `data/eval/questions.csv`, split into dev (49) and test (23). Ground truth is the article and PDF page, checked against the parsed PDF. Metrics: hit@5 (right chunk in top 5), MRR (how high it ranks), not-found accuracy, and mean time per question.
 
 | Split | Method | hit@5 | MRR | ms |
 |---|---|---|---|---|
@@ -136,22 +136,20 @@ Reproduce: `python -m rag.evaluate dev` (retrieval only, no LLM calls). Add `--a
 - Gemini quota is limited: calls are rate-limited and retried twice, then the app shows "model busy".
 - It is a local, single-user app: no accounts, no authentication, bound to `127.0.0.1`. It is not ready to put on the internet as is.
 
-## Project layout
+## Folder map
 
 ```
-web/                React UI (Vite), builds to web/dist
-server/             FastAPI server: JSON API + serves web/dist
-app.py              Streamlit UI (fallback)
-docs/               screenshots, demo script and viva questions
-rag/                extract, chunk, structure, articles, index, search,
-                    router, spell, answer, pipeline, library (collections),
-                    evaluate, llm (Gemini call, cache, rate limit), lc (LangChain layer)
-data/constitution/  the Constitution PDF
-data/sample/        made-up college rulebook used by tests
-data/questions.csv  evaluation questions
-data/eval/          saved scores
-scripts/            sample builder and dev report
-tests/              unit tests
+app.py               Streamlit UI (fallback entry point)
+server/              FastAPI server: JSON API + serves web/dist (main entry point)
+web/                 React UI (Vite), builds to web/dist
+rag/                 the engine: extraction, search, router, checks, answers
+scripts/             evaluation scripts, run as python -m scripts.<name>
+tests/               pytest suite
+data/constitution/   the Constitution PDF
+data/demo/           files for the contradiction demo
+data/sample/         made-up rulebook used by tests
+data/eval/           evaluation questions, saved scores, comparison summary
+docs/                screenshots, demo script, viva questions
 ```
 
 ## Tests

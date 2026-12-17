@@ -1,0 +1,29 @@
+{
+  "llm_only": {
+    "n": 10,
+    "correct": 10,
+    "wrong": 0,
+    "made_up_citations": 20,
+    "citations": 20,
+    "correct_refusal": 0,
+    "false_refusal": 0
+  },
+  "vector_rag": {
+    "n": 10,
+    "correct": 9,
+    "wrong": 0,
+    "made_up_citations": 0,
+    "citations": 19,
+    "correct_refusal": 0,
+    "false_refusal": 1
+  },
+  "ours": {
+    "n": 10,
+    "correct": 9,
+    "wrong": 0,
+    "made_up_citations": 0,
+    "citations": 23,
+    "correct_refusal": 0,
+    "false_refusal": 1
+  }
+}

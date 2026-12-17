@@ -1,4 +1,3 @@
-import json
 
 from rag.pipeline import ask_question, compare_question, rewrite_followup
 from rag.router import Router

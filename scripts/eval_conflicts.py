@@ -19,7 +19,7 @@ DEMO = ROOT / "data" / "demo" / "conflicts"
 if __name__ == "__main__":
     ix = build(chunk(extract_dir(DEMO)))
     find_conflicts(search(ix, "warm up", "hybrid", 5), "warm up")
-    res, rows = {}, list(csv.DictReader(open(DEMO / "questions.csv", encoding="utf-8")))
+    res, rows = {}, list(csv.DictReader(open(ROOT / "data" / "eval" / "conflicts_questions.csv", encoding="utf-8")))
     for r in rows:
         t = time.perf_counter()
         got = find_conflicts(search(ix, r["question"], "hybrid", 5), r["question"])
