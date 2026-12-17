@@ -62,6 +62,13 @@ Hand-written Constitution questions in `data/questions.csv`, split into dev (49)
 
 Reproduce: `python -m rag.evaluate dev` (retrieval only, no LLM calls). Add `--answers` for the not-found check (uses Gemini; replies are cached in `data/eval/answer_cache.json`). `python -m rag.evaluate test` runs once (`--force` to repeat). Add `--no-save` to keep `data/eval/scores.json` untouched.
 
+## Checks on every answer (local models, no LLM calls)
+
+- **Corrective retrieval** (`rag/corrective.py`): a local cross-encoder grades the retrieved passages. If they look weak, it retries with another method, then with a keyword rewrite of the question (at most 2 retries), else it refuses without calling the LLM. The threshold (-5) was picked on the dev split only. Dev: hit@5 0.89 and MRR 0.77 unchanged, unanswerable questions refused at retrieval 6/10 (was 2/10), at a cost of about 250-300 ms per question (was about 25 ms). `scripts/calibrate_corrective.py`.
+- **Sentence verification** (`rag/verify.py`): each answer sentence is checked against the passages with a small NLI model and gets supported/unsupported, a score, the source page and the exact span. On 35 hand-labelled pairs (written by the builder, threshold fixed at 0.5 in advance): accuracy 0.94, flagging unsupported sentences with precision 1.00 and recall 0.88. About 0.3 s per sentence. `scripts/eval_verify.py`.
+- **Contradiction detector** (`rag/conflicts.py`): top passages are compared pairwise on the same topic; numbers with units decide ("75 percent" vs "65 percent"), otherwise the NLI model does. Demo: two made-up rulebooks plus a guide in `data/demo/conflicts/`. No false alarms on 14 control questions; it found 3/3 planted conflicts on the calibration questions and 2/3 on held-out ones. `scripts/eval_conflicts.py`.
+- **Comparison harness** (`scripts/compare_systems.py`): LLM alone vs basic vector RAG vs this pipeline, counting wrong answers, made-up citations and correct refusals. Dry run by default (prints the call estimate); `--yes` makes cached, resumable calls. It has not been run live yet.
+
 ## Known limits
 
 - No OCR: scanned PDFs are rejected ("No readable text").

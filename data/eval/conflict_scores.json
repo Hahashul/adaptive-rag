@@ -1,0 +1,18 @@
+{
+  "calib": {
+    "conflict_questions": 3,
+    "found": 3,
+    "control_questions": 7,
+    "false_alarms": 0,
+    "false_alarm_rate": 0.0,
+    "mean_ms": 329.5
+  },
+  "heldout": {
+    "conflict_questions": 3,
+    "found": 2,
+    "control_questions": 7,
+    "false_alarms": 0,
+    "false_alarm_rate": 0.0,
+    "mean_ms": 86.4
+  }
+}

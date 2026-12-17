@@ -4,6 +4,7 @@ import time
 
 from rag.answer import CLOSE, OPEN, NOT_FOUND_TEXT, answer, fence
 from rag.corrective import corrective_search
+from rag.conflicts import find_conflicts
 from rag.verify import verify
 from rag.index import Index
 from rag.library import get_index
@@ -47,7 +48,8 @@ def ask_question(index: Index | str, question: str, router, llm, history: list[s
     {label, article, title, part, page, file}], "found": bool, "trace": corrective-retrieval tries [{attempt, method, query,
     score, verdict pass|weak|refuse}] ([] for greetings or corrective=False), "verification": per answer sentence {sentence,
     supported, score, source {id, file, page, article, part, section}, span {start, end, text} in source chunk text} ([] when
-    not found or check=False)}. method "none" = greeting, no search. `history` = earlier
+    not found or check=False), "conflicts": passages that disagree [{reason, score, a, b}], side = {file, page, id, label,
+    span {start, end, text}} ([] when not found or check=False)}. method "none" = greeting, no search. `history` = earlier
     questions of this chat, oldest first. `index` may be a collection name or "all" (every collection)."""
     index = get_index(index) if isinstance(index, str) else index  # a collection name or "all"
     query = rewrite_followup(question, history or [], llm)
@@ -64,6 +66,7 @@ def ask_question(index: Index | str, question: str, router, llm, history: list[s
             chunks = search(index, query, route["method"], rerank=rerank)
         ans = answer(query, chunks, llm) if chunks else {"answer": NOT_FOUND_TEXT, "citations": [], "sources": [], "related_articles": [], "found": False}
     ans["verification"] = verify(ans["answer"], chunks) if check and ans["found"] else []
+    ans["conflicts"] = find_conflicts(chunks, query) if check and ans["found"] else []
     return {"query": query, "corrected_query": corrected, "method": route["method"], "route": route, "chunks": chunks, "trace": trace, **ans}
 
 

@@ -1,0 +1,13 @@
+Campus Guide (made-up demo, not a real institute; agrees with the rulebooks)
+
+1. Library Hours
+The library is open from 8 am to 10 pm on working days.
+
+2. Canteen
+The canteen serves lunch from 12 pm to 2 pm.
+
+3. Identity Cards
+Students must carry their identity card on campus at all times.
+
+4. Visitors
+All visitors register at the main gate before entering the campus.
