@@ -114,7 +114,7 @@ def test_found_answers_carry_conflicts_between_passages(index, monkeypatch):
     from rag import pipeline
 
     seen = []
-    monkeypatch.setattr(pipeline, "verify", lambda a, ch: [])
+    monkeypatch.setattr(pipeline, "verify", lambda a, ch: [{"supported": True}])
     monkeypatch.setattr(pipeline, "find_conflicts", lambda ch, q: seen.append(q) or [{"reason": "different percent: 75 percent vs 65 percent"}])
     r = ask_question(index, "Re-evaluation fee Rs 1000", Router(), lambda p: "Fee is Rs 1000 [sample_exams.pdf p.2].", corrective=False)
     assert r["conflicts"][0]["reason"].startswith("different") and seen == ["Re-evaluation fee Rs 1000"]

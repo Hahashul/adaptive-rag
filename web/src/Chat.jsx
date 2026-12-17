@@ -6,7 +6,7 @@ const squeeze = (s) => (s || '').replace(/\s+/g, '').toLowerCase()
 
 // The passage behind a cited (file, page): the retrieved chunk with the same file and page.
 export function sourceOf(res, s) {
-  const chunk = (res.chunks || []).find((c) => c.file === s.file && c.page === s.page) || {}
+  const chunk = (res.chunks || []).find((c) => c.file === s.file && c.page === s.page && (!s.collection || c.collection === s.collection)) || {}
   const collection = s.collection || chunk.collection || (res.collection !== 'all' ? res.collection : null)
   return { collection, file: s.file, page: s.page, text: s.span || s.text || chunk.text || '', label: s.label || `${s.file}, p.${s.page}` }
 }
@@ -37,7 +37,7 @@ function AnswerText({ res, open }) {
 }
 
 // A {file, page, span} from the engine (verification source or conflict side) as something the source panel can open.
-const spanSource = (res, s, span) => sourceOf(res, { file: s.file, page: s.page, text: span.text })
+const spanSource = (res, s, span) => sourceOf(res, { file: s.file, page: s.page, collection: s.collection, text: span.text })
 
 function Sentences({ res, open }) {
   return (

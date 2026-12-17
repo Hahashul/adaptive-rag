@@ -58,7 +58,8 @@ def _upload_dir(name: str) -> Path:
 
 
 def _safe_name(raw: str) -> str:
-    return re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", Path(raw.replace("\\", "/")).name).strip(" .") or "file"
+    p = Path(re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", Path(raw.replace("\\", "/")).name).strip(" .") or "file")
+    return p.stem[:100] + p.suffix  # Windows refuses very long paths
 
 
 def _error(e: Exception) -> dict:
@@ -171,6 +172,8 @@ class Compare(BaseModel):
 
 @app.post("/api/compare")
 def compare(q: Compare):
+    if not q.question.strip():
+        raise HTTPException(400, "Ask a question")
     try:
         return compare_question(q.collection, q.question.strip()[:2000], rerank=q.rerank)
     except KeyError:

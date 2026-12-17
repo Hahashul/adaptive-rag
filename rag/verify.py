@@ -7,6 +7,8 @@ score = entailment probability of the best 1-2 sentence window of any chunk.
 import math
 import re
 
+from rag.answer import cited_in
+
 NLI_MODEL = "cross-encoder/nli-deberta-v3-xsmall"
 THRESHOLD = 0.5  # fixed in advance (not tuned on the labelled set)
 TOP = 6  # windows per sentence sent to the model, picked by word overlap
@@ -31,14 +33,39 @@ def _entail(pairs) -> list[float]:
     return out
 
 
-def sentences(text: str) -> list[str]:
-    """Answer sentences without their [citations]; empty and citation-only pieces dropped."""
-    out = []
+def _split(text: str) -> list[list[str]]:
+    """[[sentence without citations, its citations], ...]. Short pieces ("No.") join the next sentence, so none is lost."""
+    out, short, cites = [], "", ""
     for m in re.finditer(r"(?:\[[^\]]*\]|\.(?=\d)|[^.!?\[])+(?:[.!?]+|$)", text):
-        s = _CITE.sub("", m.group()).strip()
-        if len(_WORD.findall(s.lower())) >= 3:
-            out.append(s)
+        piece = m.group()
+        lead = re.match(r"(?:\s*\[[^\]]*\])*", piece).group()  # "A is true. [c]": [c] belongs to the sentence before
+        if out and not short:
+            out[-1][1] += lead
+        else:
+            cites += lead
+        piece = piece[len(lead):]
+        cites += "".join(re.findall(r"\[[^\]]*\]", piece))
+        short = f"{short} {_CITE.sub('', piece).strip()}".strip()
+        if len(_WORD.findall(short.lower())) >= 3:
+            out.append([short, cites])
+            short, cites = "", ""
+    if _WORD.search(short.lower()):  # a short tail joins the last sentence; a short whole answer ("Rs 5000") stands alone
+        if out:
+            out[-1] = [f"{out[-1][0]} {short}", out[-1][1] + cites]
+        else:
+            out.append([short, cites])
     return out
+
+
+def sentences(text: str) -> list[str]:
+    """Answer sentences without their [citations]."""
+    return [s for s, _ in _split(text)]
+
+
+def _literal(sent: str, text: str) -> bool:
+    """A short answer with a number ("Rs 5000") is supported when the passage says exactly that; NLI is unreliable on fragments."""
+    norm = lambda s: " " + " ".join(_WORD.findall(re.sub(r"(?<=\d),(?=\d)", "", s.lower()))) + " "
+    return len(sent.split()) <= 3 and bool(re.search(r"\d", sent)) and norm(sent) in norm(text)
 
 
 def windows(text: str) -> list[tuple[int, int]]:
@@ -50,18 +77,22 @@ def windows(text: str) -> list[tuple[int, int]]:
 
 def verify(answer: str, chunks: list[dict], entail=None, threshold: float = THRESHOLD) -> list[dict]:
     entail = entail or _entail
-    cands = [(c, s, e) for c in chunks for s, e in windows(c["text"])]
+    anywhere = cited_in(answer, chunks) or chunks
     out = []
-    for sent in sentences(answer):
+    for sent, cites in _split(answer):
+        # a sentence with a page citation is judged only on what it cites; without one, on the answer's cited chunks
+        pool = cited_in(cites, chunks) if re.search(r"p\.\s*\d", cites) else anywhere
+        cands = [(c, s, e) for c in pool for s, e in windows(c["text"])]
         words = set(_WORD.findall(sent.lower()))
         best = sorted(cands, key=lambda x: -len(words & set(_WORD.findall(x[0]["text"][x[1]:x[2]].lower()))))[:TOP]
         if not best:
             out.append({"sentence": sent, "supported": False, "score": 0.0, "source": None, "span": None})
             continue
-        scores = entail([(c["text"][s:e], sent) for c, s, e in best])
+        exact = [float(_literal(sent, c["text"][s:e])) for c, s, e in best]
+        scores = exact if any(exact) else entail([(c["text"][s:e], sent) for c, s, e in best])
         i = max(range(len(best)), key=scores.__getitem__)
         c, s, e = best[i]
         out.append({"sentence": sent, "supported": scores[i] >= threshold, "score": round(scores[i], 3),
-                    "source": {k: c.get(k) for k in ("id", "file", "page", "article", "part", "section")},
+                    "source": {k: c.get(k) for k in ("id", "file", "page", "article", "part", "section", "collection")},
                     "span": {"start": s, "end": e, "text": c["text"][s:e]}})
     return out

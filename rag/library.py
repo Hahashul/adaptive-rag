@@ -41,7 +41,10 @@ def _slug(name: str) -> str:
 
 def _meta(slug: str) -> dict | None:
     f = ROOT / slug / "meta.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):  # missing, empty or half-written: treat as no collection
+        return None
 
 
 def _slug_of(name: str) -> str:
@@ -114,7 +117,7 @@ def get_index(name: str) -> Index:
             _cache["all"] = (key, ix_mod.merge(parts))
         return _cache["all"][1]
     slug = _slug_of(name)
-    stamp = (ROOT / slug / "meta.json").stat().st_mtime_ns if (ROOT / slug / "meta.json").exists() else None
+    stamp = (ROOT / slug / "meta.json").stat().st_mtime_ns if _meta(slug) else None
     if _cache.get(slug, (None,))[0] != stamp or stamp is None:
         if slug == _slug(BUILTIN_NAME) and stamp is None:
             ix = _build_builtin()

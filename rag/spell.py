@@ -2,9 +2,18 @@
 import difflib
 import re
 from collections import Counter
+from functools import cache
 
-from rag.index import Index, tokens
+from rag.index import MODEL, Index, tokens
 from rag.router import CHITCHAT
+
+
+@cache
+def _english() -> frozenset:
+    """Whole words the embedding model's tokenizer knows ("privacy", not "maraagie"): a free dictionary, already downloaded."""
+    from transformers import AutoTokenizer
+
+    return frozenset(AutoTokenizer.from_pretrained(MODEL).get_vocab())
 
 
 def _vocab(ix: Index) -> Counter:
@@ -27,6 +36,8 @@ def correct_query(ix: Index, query: str, cutoff: float = 0.75) -> str:
         if len(w) < 4 or w.lower() in vocab or (w[0].isupper() and not was_first) or w.isupper():
             return w
         lw = w.lower()
+        if lw in _english():
+            return w  # a real word the documents just don't use: "internet" must not become "interest"
         stems = [lw[:-n] for suffix, n in (("s", 1), ("es", 2), ("ed", 2), ("ed", 1), ("ing", 3)) if lw.endswith(suffix)]
         if any(v in vocab for v in stems):
             return w  # a plain inflection of a corpus word ("appoints", "audits") is not a typo

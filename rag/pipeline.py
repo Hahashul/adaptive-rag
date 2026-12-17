@@ -53,6 +53,7 @@ def ask_question(index: Index | str, question: str, router, llm, history: list[s
     questions of this chat, oldest first. `index` may be a collection name or "all" (every collection)."""
     index = get_index(index) if isinstance(index, str) else index  # a collection name or "all"
     query = rewrite_followup(question, history or [], llm)
+    asked = query  # the model answers what was asked; the spelling fix is only for search
     fixed = correct_query(index, query)
     corrected, query = (fixed if fixed != query else None), fixed
     route = route_of(router, query)
@@ -64,8 +65,10 @@ def ask_question(index: Index | str, question: str, router, llm, history: list[s
             chunks, trace = corrective_search(index, query, route["method"], rerank=rerank)
         else:
             chunks = search(index, query, route["method"], rerank=rerank)
-        ans = answer(query, chunks, llm) if chunks else {"answer": NOT_FOUND_TEXT, "citations": [], "sources": [], "related_articles": [], "found": False}
+        ans = answer(asked, chunks, llm) if chunks else {"answer": NOT_FOUND_TEXT, "citations": [], "sources": [], "related_articles": [], "found": False}
     ans["verification"] = verify(ans["answer"], chunks) if check and ans["found"] else []
+    if check and ans["found"] and not any(s["supported"] for s in ans["verification"]):  # nothing backed, or nothing to check
+        ans = {"answer": NOT_FOUND_TEXT, "citations": [], "sources": [], "related_articles": [], "found": False, "verification": []}
     ans["conflicts"] = find_conflicts(chunks, query) if check and ans["found"] else []
     return {"query": query, "corrected_query": corrected, "method": route["method"], "route": route, "chunks": chunks, "trace": trace, **ans}
 
