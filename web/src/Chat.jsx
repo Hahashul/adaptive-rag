@@ -35,28 +35,30 @@ function AnswerText({ res, open }) {
   )
 }
 
-// Slot for Builder's per-sentence check: [{text, supported, source: {file, page, span}}].
+// A {file, page, span} from the engine (verification source or conflict side) as something the source panel can open.
+const spanSource = (res, s, span) => sourceOf(res, { file: s.file, page: s.page, text: span.text })
+
 function Sentences({ res, open }) {
   return (
     <p className="answer-text">
-      {res.sentences.map((s, i) => (
-        <span key={i} className={`sentence ${s.supported ? 'ok' : 'bad'}`} title={s.supported ? 'Supported by the source' : 'Not supported by the sources'}
-          onClick={() => s.source && open(sourceOf(res, s.source))}>{s.text} </span>
-      ))}
+      {res.verification.map((s, i) => s.source && s.span
+        ? <button key={i} className={`sentence ${s.supported ? 'ok' : 'bad'}`} title={s.supported ? 'Supported by the source. Click to see it.' : 'Not supported by the sources. Click to see the closest passage.'}
+            onClick={() => open(spanSource(res, s.source, s.span))}>{s.sentence}</button>
+        : <span key={i} className="sentence bad" title="Not supported by the sources">{s.sentence}</span>)}
+      {res.sources?.map((s, i) => <button key={`s${i}`} className="chip" onClick={() => open(sourceOf(res, s))}>{s.label}</button>)}
     </p>
   )
 }
 
-// Slot for contradictions: [{note, a: {file, page, span}, b: {...}}].
-function Contradictions({ res, open }) {
-  return res.contradictions.map((c, i) => (
+function Conflicts({ res, open }) {
+  return res.conflicts.map((c, i) => (
     <div key={i} className="contradiction">
-      <b>⚠️ The sources disagree{c.note ? `: ${c.note}` : ''}</b>
+      <b>⚠️ The sources disagree{c.reason ? `: ${c.reason}` : ''}</b>
       <div className="sides">
-        {[c.a, c.b].filter(Boolean).map((side, j) => (
-          <button key={j} className="side" onClick={() => open(sourceOf(res, side))}>
+        {[c.a, c.b].map((side, j) => (
+          <button key={j} className="side" onClick={() => open(spanSource(res, side, side.span))}>
             <small>{side.file}, p.{side.page}</small>
-            <span>“{side.span || side.text}”</span>
+            <span>“{side.span.text}”</span>
           </button>
         ))}
       </div>
@@ -78,8 +80,9 @@ function Details({ res, open }) {
           <b>Retrieval attempts</b>
           <ol className="trace">
             {res.trace.map((t, i) => (
-              <li key={i}>{['method', 'query', 'reason', 'note'].filter((k) => t[k]).map((k) => <span key={k} className={k}>{String(t[k])}</span>)}
-                {t.ok != null && <span className={t.ok ? 'ok' : 'bad'}>{t.ok ? 'kept' : 'retried'}</span>}</li>
+              <li key={i}><span className="method">{t.method}</span><span>{t.query}</span>
+                {t.score != null && <span className="muted">score {t.score.toFixed(1)}</span>}
+                <span className={t.verdict === 'pass' ? 'ok' : 'bad'}>{{ pass: 'good match', weak: 'weak, retried', refuse: 'weak, gave up' }[t.verdict] || t.verdict}</span></li>
             ))}
           </ol>
         </div>
@@ -108,17 +111,17 @@ function Answer({ msg, collection, open, fresh }) {
   if (res.method === 'none') return <p className="answer-text">{res.answer}</p>
   if (!res.found) {
     return <div className="state calm"><b>Not found in the documents</b><p>I could not find this in {collection === 'all' ? 'your documents' : collection}. Try other words or another collection.</p>
-      {res.chunks?.length > 0 && <Details res={res} open={open} />}</div>
+      {(res.chunks?.length > 0 || res.trace?.length > 0) && <Details res={res} open={open} />}</div>
   }
   const rate = (t) => { setThumb(t); api.feedback({ question, collection, method: res.method, thumb: t }).catch(() => {}) }
   const copy = () => navigator.clipboard.writeText(res.answer).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1200) })
   return (
     <>
       {res.corrected_query && <p className="muted small">Showing results for <i>{res.corrected_query}</i></p>}
-      {res.sentences?.length
+      {res.verification?.length
         ? <Sentences res={res} open={open} />
         : <Typewriter text={res.answer} animate={fresh} key={msg.id}><AnswerText res={res} open={open} /></Typewriter>}
-      {res.contradictions?.length > 0 && <Contradictions res={res} open={open} />}
+      {res.conflicts?.length > 0 && <Conflicts res={res} open={open} />}
       <div className="badges">
         <span className="badge accent">{res.route?.strategy || res.method}</span>
         <span className="badge">{Math.round(res.elapsed_ms)} ms</span>

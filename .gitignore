@@ -8,3 +8,4 @@ data/collections/
 data/feedback.jsonl
 web/node_modules/
 web/dist/
+data/eval/harness/*.mock.*

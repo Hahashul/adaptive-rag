@@ -1,0 +1,22 @@
+{
+  "n": 35,
+  "threshold": 0.5,
+  "supported_precision": 0.9,
+  "supported_recall": 1.0,
+  "unsupported_precision": 1.0,
+  "unsupported_recall": 0.88,
+  "accuracy": 0.94,
+  "ms_per_sentence": 321.1,
+  "errors": [
+    {
+      "sentence": "An arrested person may be held for a month without being told why.",
+      "gold_supported": false,
+      "score": 0.533
+    },
+    {
+      "sentence": "A person must be at least thirty years old to be elected President.",
+      "gold_supported": false,
+      "score": 0.991
+    }
+  ]
+}

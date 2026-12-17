@@ -1,5 +1,6 @@
 """HTTP layer for the React app: no Gemini calls (fake LLM), temp folders for collections and uploads."""
 import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -38,7 +39,7 @@ def test_upload_ask_cite_open_file_and_delete(client):
     assert cols["Handbook"]["deletable"] and not cols["Demo"]["deletable"]
 
     res = client.post("/api/ask", json={"question": "How much attendance do students need?", "collection": "Handbook"}).json()
-    assert res["found"] and res["sources"] and "Mock answer" in res["answer"]
+    assert res["found"] and res["sources"] and "75 percent" in res["answer"] and res["trace"] and res["verification"]
     src = res["sources"][0]
     assert client.get("/api/file", params={"collection": "Handbook", "name": src["file"]}).status_code == 200
     assert client.get("/api/file", params={"collection": "Handbook", "name": "../meta.json"}).status_code == 404
@@ -80,3 +81,12 @@ def test_compare_and_scores(client):
     res = client.post("/api/compare", json={"question": "capital", "collection": "Demo"}).json()
     assert set(res) == {"vector", "bm25", "hybrid", "adaptive"}
     assert client.get("/api/scores").status_code == 200
+
+
+def test_demo_conflict_files_upload_as_a_collection(client):
+    demo = sorted((Path(__file__).resolve().parents[1] / "data" / "demo" / "conflicts").glob("*.txt"))
+    files = [("files", (p.name, p.read_bytes(), "text/plain")) for p in demo]
+    r = client.post("/api/collections", data={"name": "Conflicts demo"}, files=files)
+    assert r.status_code == 200, r.text
+    listed = next(c for c in client.get("/api/collections").json() if c["name"] == "Conflicts demo")
+    assert sorted(listed["files"]) == [p.name for p in demo]

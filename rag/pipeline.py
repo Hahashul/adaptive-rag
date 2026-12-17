@@ -2,7 +2,10 @@
 import re
 import time
 
-from rag.answer import CLOSE, OPEN, answer, fence
+from rag.answer import CLOSE, OPEN, NOT_FOUND_TEXT, answer, fence
+from rag.corrective import corrective_search
+from rag.conflicts import find_conflicts
+from rag.verify import verify
 from rag.index import Index
 from rag.library import get_index
 from rag.router import Router
@@ -37,23 +40,34 @@ def route_of(router, query: str) -> dict:
     return {"method": router(query), "strategy": None, "reason": "", "confidence": None}
 
 
-def ask_question(index: Index | str, question: str, router, llm, history: list[str] | None = None, rerank: bool = False) -> dict:
+def ask_question(index: Index | str, question: str, router, llm, history: list[str] | None = None, rerank: bool = False,
+                 corrective: bool = True, check: bool = True) -> dict:
     """-> {"query": the question actually searched, "corrected_query": the spelling-fixed question or None if nothing was fixed, "method": vector|bm25|hybrid|compare|none, "route": {method, strategy,
     reason, confidence}, "chunks": [{id, file, page, text, score, article, title, part, section}], "answer": str,
     "citations": [(file, page)], "sources": [{label, file, page, article, part}], "related_articles": [up to 3 of
-    {label, article, title, part, page, file}], "found": bool}. method "none" = greeting, no search. `history` = earlier
+    {label, article, title, part, page, file}], "found": bool, "trace": corrective-retrieval tries [{attempt, method, query,
+    score, verdict pass|weak|refuse}] ([] for greetings or corrective=False), "verification": per answer sentence {sentence,
+    supported, score, source {id, file, page, article, part, section}, span {start, end, text} in source chunk text} ([] when
+    not found or check=False), "conflicts": passages that disagree [{reason, score, a, b}], side = {file, page, id, label,
+    span {start, end, text}} ([] when not found or check=False)}. method "none" = greeting, no search. `history` = earlier
     questions of this chat, oldest first. `index` may be a collection name or "all" (every collection)."""
     index = get_index(index) if isinstance(index, str) else index  # a collection name or "all"
     query = rewrite_followup(question, history or [], llm)
     fixed = correct_query(index, query)
     corrected, query = (fixed if fixed != query else None), fixed
     route = route_of(router, query)
-    chunks = search(index, query, route["method"], rerank=rerank)
+    trace = []
     if route["method"] == "none":
-        ans = {"answer": GREETING, "citations": [], "sources": [], "related_articles": [], "found": False}
+        chunks, ans = [], {"answer": GREETING, "citations": [], "sources": [], "related_articles": [], "found": False}
     else:
-        ans = answer(query, chunks, llm)
-    return {"query": query, "corrected_query": corrected, "method": route["method"], "route": route, "chunks": chunks, **ans}
+        if corrective:  # graded locally; a weak result is retried, then refused without any LLM call
+            chunks, trace = corrective_search(index, query, route["method"], rerank=rerank)
+        else:
+            chunks = search(index, query, route["method"], rerank=rerank)
+        ans = answer(query, chunks, llm) if chunks else {"answer": NOT_FOUND_TEXT, "citations": [], "sources": [], "related_articles": [], "found": False}
+    ans["verification"] = verify(ans["answer"], chunks) if check and ans["found"] else []
+    ans["conflicts"] = find_conflicts(chunks, query) if check and ans["found"] else []
+    return {"query": query, "corrected_query": corrected, "method": route["method"], "route": route, "chunks": chunks, "trace": trace, **ans}
 
 
 def compare_question(index: Index | str, question: str, router=None, rerank: bool = False) -> dict:

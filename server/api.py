@@ -40,9 +40,13 @@ def fake_llm(prompt: str) -> str:
         return ""
     context = prompt[prompt.find(OPEN):prompt.rfind(CLOSE)].lower()
     question = prompt.rpartition("Question:")[2].split("Answer:")[0].lower()
-    if not any(w in context for w in re.findall(r"[a-z]{5,}", question)):
+    words = set(re.findall(r"[a-z]{5,}", question))
+    if not any(w in context for w in words):
         return "NOT_FOUND"  # no long question word in the passages: behave like the real model would
-    return f"(Mock answer, no model was called.) The top passage covers this question [{head.group(1)}]."
+    body = prompt[head.end():prompt.rfind(CLOSE)].split("\n\n[")[0]
+    quote = max(re.split(r"(?<=[.!?])\s+|\n+", body), key=lambda s: sum(w in s.lower() for w in words)).strip()
+    # one sentence quoted from the top passage and one invented, so the UI shows both a green and a red sentence
+    return f"{quote} [{head.group(1)}] This rule was personally approved by an astronaut on the moon."
 
 
 def _llm():
@@ -152,6 +156,8 @@ def ask(q: Ask):
     except Exception as e:
         res = {"query": question, "method": None, "chunks": [], "answer": "", "found": False, "error": _error(e)}
     res["answer"] = clean_reply(res.get("answer") or "")
+    for s in res.get("verification") or []:
+        s["sentence"] = clean_reply(s["sentence"])
     res["elapsed_ms"] = (time.perf_counter() - t0) * 1000
     res["collection"] = q.collection
     return res

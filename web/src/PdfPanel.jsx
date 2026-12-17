@@ -11,6 +11,8 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 export function locate(page, passage) {
   const target = norm(passage)
   if (!target) return null
+  const exact = page.indexOf(target)
+  if (exact >= 0) return [exact, exact + target.length]
   const find = (from, dir) => {
     for (let k = 0; k + 24 <= target.length; k += 24) {
       const piece = dir > 0 ? target.slice(k, k + 24) : target.slice(target.length - k - 24, target.length - k)

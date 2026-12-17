@@ -1,0 +1,21 @@
+question,expect_conflict,set
+What attendance is needed to take the final exam?,yes,calib
+When do the hostel gates close?,yes,calib
+Can I use my mobile phone in the library?,yes,calib
+How much does re-evaluation cost?,no,calib
+What must visitors do at the main gate?,no,calib
+What is the pass mark?,no,calib
+When is the sports complex open?,no,calib
+When is the library open?,no,calib
+When is lunch served in the canteen?,no,calib
+Do students need an identity card on campus?,no,calib
+What percentage of classes must a student attend?,yes,heldout
+What time is the hostel curfew?,yes,heldout
+Are phones permitted in the library?,yes,heldout
+Is there a fee to re-evaluate a paper?,no,heldout
+Who must sign the visitor register?,no,heldout
+What are the canteen lunch hours?,no,heldout
+What marks do I need to pass a course?,no,heldout
+What are the library opening hours on working days?,no,heldout
+Must I carry my ID card?,no,heldout
+What time does the sports complex close?,no,heldout

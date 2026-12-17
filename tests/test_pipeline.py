@@ -83,3 +83,39 @@ def test_a_model_error_is_raised_never_turned_into_not_found(index):
 
     with pytest.raises(ModelBusy, match="busy"):
         ask_question(index, "Re-evaluation fee Rs 1000", Router(), busy)
+
+
+def test_ask_question_returns_the_corrective_trace_and_refuses_weak_retrieval_without_an_llm_call(index, monkeypatch):
+    from rag import corrective
+
+    monkeypatch.setattr(corrective, "_score", lambda pairs: [-9.0] * len(pairs))
+
+    def no_llm(p):
+        raise AssertionError("a refused question must not call the LLM")
+
+    r = ask_question(index, "What is the fee for parking a helicopter?", Router(), no_llm)
+    assert not r["found"] and r["chunks"] == [] and r["trace"][-1]["verdict"] == "refuse" and len(r["trace"]) == 3
+    monkeypatch.setattr(corrective, "_score", lambda pairs: [5.0] * len(pairs))
+    r = ask_question(index, "Re-evaluation fee Rs 1000", Router(), lambda p: "Fee is Rs 1000 [sample_exams.pdf p.2].")
+    assert r["found"] and r["trace"] == [{"attempt": 1, "method": "bm25", "query": "Re-evaluation fee Rs 1000", "score": 5.0, "verdict": "pass"}]
+
+
+def test_found_answers_carry_per_sentence_verification(index, monkeypatch):
+    from rag import pipeline
+
+    monkeypatch.setattr(pipeline, "verify", lambda a, ch: [{"sentence": a, "supported": True, "score": 0.9, "source": {"page": ch[0]["page"]}, "span": None}])
+    r = ask_question(index, "Re-evaluation fee Rs 1000", Router(), lambda p: "Fee is Rs 1000 [sample_exams.pdf p.2].", corrective=False)
+    assert r["verification"][0]["supported"] and r["verification"][0]["source"]["page"] == r["chunks"][0]["page"]
+    r = ask_question(index, "Hello", Router(), lambda p: 1 / 0)
+    assert r["verification"] == [] and r["trace"] == []
+
+
+def test_found_answers_carry_conflicts_between_passages(index, monkeypatch):
+    from rag import pipeline
+
+    seen = []
+    monkeypatch.setattr(pipeline, "verify", lambda a, ch: [])
+    monkeypatch.setattr(pipeline, "find_conflicts", lambda ch, q: seen.append(q) or [{"reason": "different percent: 75 percent vs 65 percent"}])
+    r = ask_question(index, "Re-evaluation fee Rs 1000", Router(), lambda p: "Fee is Rs 1000 [sample_exams.pdf p.2].", corrective=False)
+    assert r["conflicts"][0]["reason"].startswith("different") and seen == ["Re-evaluation fee Rs 1000"]
+    assert ask_question(index, "Re-evaluation fee Rs 1000", Router(), lambda p: "x", check=False)["conflicts"] == []
