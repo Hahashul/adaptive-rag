@@ -6,3 +6,5 @@ cache/
 data/uploads/
 data/collections/
 data/feedback.jsonl
+web/node_modules/
+web/dist/

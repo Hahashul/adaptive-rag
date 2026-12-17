@@ -23,6 +23,18 @@ pip install -r requirements.txt
    streamlit run app.py
    ```
 
+### Web app (React + FastAPI)
+
+```bash
+cd web && npm install && npm run build && cd ..
+python -m server.api            # http://127.0.0.1:8600
+```
+
+- The server binds to `127.0.0.1` only; the Gemini key stays on the server.
+- `ADAPTIVE_RAG_FAKE_LLM=1` uses a mock model (no Gemini calls), handy for demos and UI checks.
+- Development with hot reload: run `python -m server.api` and `cd web && npm run dev` (http://127.0.0.1:5173, proxies `/api`).
+- `app.py` (Streamlit) still works as a fallback.
+
 ## How the adaptive router works
 
 The router applies rules in order and returns a method, a reason and a confidence.
