@@ -1,0 +1,36 @@
+sentence,article,label
+The State cannot deny any person equality before the law.,14,supported
+Untouchability has been abolished and practising it in any form is forbidden.,17,supported
+No person can be prosecuted and punished for the same offence more than once.,20,supported
+A person cannot be deprived of life or personal liberty except according to procedure established by law.,21,supported
+The State must provide free and compulsory education to children aged six to fourteen years.,21A,supported
+A person who is arrested must be told the grounds for the arrest as soon as may be.,22,supported
+An arrested person has the right to consult a lawyer of his choice.,22,supported
+All persons are equally entitled to freedom of conscience and to freely profess and practise religion.,25,supported
+Religious and linguistic minorities have the right to establish and administer educational institutions of their choice.,30,supported
+The State shall try to secure a uniform civil code for citizens throughout India.,44,supported
+To be elected President a person must have completed the age of thirty-five years.,58,supported
+The President appoints the Attorney-General for India.,76,supported
+The President nominates twelve members of the Council of States.,80,supported
+The Council of States is not subject to dissolution.,83,supported
+Judges of the Supreme Court are appointed by the President.,124,supported
+The Comptroller and Auditor-General of India is appointed by the President.,148,supported
+The official language of the Union is Hindi in Devanagari script.,343,supported
+The President can proclaim an emergency when the security of India is threatened by war or external aggression.,352,supported
+The State may deny equality before the law to foreigners.,14,unsupported
+Untouchability is permitted in religious ceremonies.,17,unsupported
+A person can be punished twice for the same offence if new evidence appears.,20,unsupported
+Every citizen has a fundamental right to free housing.,21,unsupported
+The State must provide free education to all children up to the age of eighteen.,21A,unsupported
+An arrested person may be held for a month without being told why.,22,unsupported
+The Constitution makes Hinduism the official religion of India.,25,unsupported
+Minorities are forbidden from running their own schools.,30,unsupported
+Parliament must enact a uniform civil code within ten years.,44,unsupported
+A person must be at least thirty years old to be elected President.,58,unsupported
+The Chief Justice appoints the Attorney-General for India.,76,unsupported
+The President nominates twenty members of the Council of States.,80,unsupported
+The Council of States can be dissolved by the Prime Minister.,83,unsupported
+Judges of the Supreme Court are elected by Parliament.,124,unsupported
+The Comptroller and Auditor-General is elected by the people.,148,unsupported
+The official language of the Union is English in Roman script.,343,unsupported
+The Prime Minister alone can proclaim a national emergency.,352,unsupported

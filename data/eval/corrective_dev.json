@@ -1,0 +1,101 @@
+[
+  {
+    "threshold": null,
+    "hit@5": 0.8888888888888888,
+    "mrr": 0.7712962962962963,
+    "answerable_refused": 0,
+    "n_answerable": 36,
+    "not_found_refused": 2,
+    "n_not_found": 10,
+    "mean_ms": 22.890667393094983,
+    "retried": 0
+  },
+  {
+    "threshold": -8,
+    "hit@5": 0.8888888888888888,
+    "mrr": 0.7712962962962963,
+    "answerable_refused": 0,
+    "n_answerable": 36,
+    "not_found_refused": 5,
+    "n_not_found": 10,
+    "mean_ms": 436.50652826181613,
+    "retried": 3
+  },
+  {
+    "threshold": -6,
+    "hit@5": 0.8888888888888888,
+    "mrr": 0.7712962962962963,
+    "answerable_refused": 0,
+    "n_answerable": 36,
+    "not_found_refused": 5,
+    "n_not_found": 10,
+    "mean_ms": 443.62226522365665,
+    "retried": 3
+  },
+  {
+    "threshold": -5,
+    "hit@5": 0.8888888888888888,
+    "mrr": 0.7666666666666667,
+    "answerable_refused": 1,
+    "n_answerable": 36,
+    "not_found_refused": 6,
+    "n_not_found": 10,
+    "mean_ms": 488.0667565220906,
+    "retried": 7
+  },
+  {
+    "threshold": -4,
+    "hit@5": 0.8611111111111112,
+    "mrr": 0.7527777777777778,
+    "answerable_refused": 2,
+    "n_answerable": 36,
+    "not_found_refused": 6,
+    "n_not_found": 10,
+    "mean_ms": 712.8866695616719,
+    "retried": 9
+  },
+  {
+    "threshold": -3,
+    "hit@5": 0.8611111111111112,
+    "mrr": 0.7527777777777778,
+    "answerable_refused": 2,
+    "n_answerable": 36,
+    "not_found_refused": 8,
+    "n_not_found": 10,
+    "mean_ms": 1032.3614369541326,
+    "retried": 9
+  },
+  {
+    "threshold": -2,
+    "hit@5": 0.8333333333333334,
+    "mrr": 0.7388888888888889,
+    "answerable_refused": 3,
+    "n_answerable": 36,
+    "not_found_refused": 8,
+    "n_not_found": 10,
+    "mean_ms": 829.6005891347506,
+    "retried": 10
+  },
+  {
+    "threshold": -1,
+    "hit@5": 0.75,
+    "mrr": 0.7,
+    "answerable_refused": 6,
+    "n_answerable": 36,
+    "not_found_refused": 8,
+    "n_not_found": 10,
+    "mean_ms": 759.6473521692172,
+    "retried": 13
+  },
+  {
+    "threshold": 0,
+    "hit@5": 0.75,
+    "mrr": 0.7,
+    "answerable_refused": 6,
+    "n_answerable": 36,
+    "not_found_refused": 8,
+    "n_not_found": 10,
+    "mean_ms": 881.3540586953699,
+    "retried": 13
+  }
+]
