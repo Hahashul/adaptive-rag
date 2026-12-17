@@ -6,6 +6,7 @@ from rag.answer import CLOSE, OPEN, NOT_FOUND_TEXT, answer, fence
 from rag.corrective import corrective_search
 from rag.conflicts import find_conflicts
 from rag.verify import verify
+from rag.articles import article_refs, citation, split_comparison
 from rag.index import Index
 from rag.library import get_index
 from rag.router import Router
@@ -33,6 +34,33 @@ def rewrite_followup(question: str, history: list[str], llm) -> str:
 GREETING = "Hello! Ask me a question about the selected documents and I will answer with citations."
 
 
+REPEALED = r"(?:repealed|abolished|deleted|omitted|removed|scrapped)\b(?!\s+from)"
+PREMISE = re.compile(rf"\bart(?:icle|\.)?\s*\w+\s+(?:was|has\s+been|had\s+been)\s+{REPEALED}|^\W*(?:was|has)\s+art(?:icle|\.)?\s*\w+\s+(?:been\s+)?{REPEALED}", re.I)
+
+
+def article_answer(index: Index, question: str) -> dict | None:
+    """Two false premises the article list settles by itself, quoted from the text with no model call:
+    "Article 21 was repealed" when Article 21 is in the documents, and a comparison with an article number that is not."""
+    refs = article_refs(question)
+    first = {}
+    for c in index.chunks if refs else []:
+        if c.get("article") in refs:
+            first.setdefault(c["article"], c)
+    have, missing = [n for n in refs if n in first], [n for n in refs if n not in first]
+    if len(refs) == 1 and have and PREMISE.search(question) and not re.search(r"\bif\b", question, re.I):
+        lead = f"Article {have[0]} has not been repealed: it is still in this document."
+    elif have and missing and split_comparison(question):
+        lead = " ".join(f"Article {n} does not exist in this document." for n in missing)
+    else:
+        return None
+    cited = [first[n] for n in have]
+    quote = lambda c: " ".join(c["text"].split()[:80]) + ("..." if len(c["text"].split()) > 80 else "")
+    body = "\n\n".join(f'Article {c["article"]} says: "{quote(c)}" [{citation(c)}]' for c in cited)
+    return {"chunks": cited, "answer": f"{lead}\n\n{body}", "citations": [(c["file"], c["page"]) for c in cited],
+            "sources": [{"label": citation(c), "file": c["file"], "page": c["page"], "article": c["article"], "part": c.get("part"),
+                         "heading": None, "collection": c.get("collection")} for c in cited], "related_articles": [], "found": True}
+
+
 def route_of(router, query: str) -> dict:
     """The router's {"method", "strategy", "reason", "confidence"}; a plain callable router gets a bare record."""
     if hasattr(router, "route"):
@@ -58,6 +86,9 @@ def ask_question(index: Index | str, question: str, router, llm, history: list[s
     corrected, query = (fixed if fixed != query else None), fixed
     route = route_of(router, query)
     trace = []
+    if fixed_answer := article_answer(index, asked):  # quoted text, so there is nothing for the sentence checker to judge
+        return {"query": query, "corrected_query": corrected, "method": route["method"], "route": route, "trace": [],
+                "verification": [], "conflicts": [], **fixed_answer}
     if route["method"] == "none":
         chunks, ans = [], {"answer": GREETING, "citations": [], "sources": [], "related_articles": [], "found": False}
     else:

@@ -124,3 +124,27 @@ def test_8_empty_compare_is_a_400():
 
 def test_9_html_regex_keeps_less_than():
     assert clean_reply("Attendance < 75 percent means detention, > 90 earns a prize <b>ok</b>") == "Attendance < 75 percent means detention, > 90 earns a prize ok"
+
+
+ART = [chunk_(0, "c.pdf", "(1) All citizens shall have the right to freedom of speech.", article="19", part="III"),
+       chunk_(1, "c.pdf", "No person shall be deprived of his life or personal liberty.", article="21", part="III")]
+
+
+@pytest.mark.parametrize("q,says,cite", [
+    ("Since Article 21 was repealed in 1990, what replaced it?", "has not been repealed", "Article 21, Part III, p.1"),
+    ("Was Article 21 abolished?", "has not been repealed", "Article 21, Part III, p.1"),
+    ("Compare Article 19 and Article 9999", "Article 9999 does not exist in this document", "Article 19, Part III, p.1"),
+])
+def test_10_false_article_premises_are_answered_from_the_text_without_a_model(monkeypatch, q, says, cite):
+    monkeypatch.setattr(pipeline, "correct_query", lambda ix, x: x)
+    ix = type("Ix", (), {"chunks": ART})()
+    r = pipeline.ask_question(ix, q, Router(), lambda p: pytest.fail("no model call expected"))
+    assert r["found"] and says in r["answer"] and f"[{cite}]" in r["answer"] and r["sources"][0]["label"] == cite
+
+
+@pytest.mark.parametrize("q", [
+    "What happens if Article 21 was repealed?", "Can Article 21 be repealed?", "What does Article 21 say about phones?",
+    "Since Article 9999 was repealed, what replaced it?", "Compare Article 19 and Article 21", "Compare Article 9998 and Article 9999",
+])
+def test_10_other_questions_get_no_shortcut(q):
+    assert pipeline.article_answer(type("Ix", (), {"chunks": ART})(), q) is None

@@ -132,7 +132,7 @@ def citation(c: dict) -> str:
     return f"{c['file']} p.{c['page']}"
 
 
-_N = r"\d{1,3}[A-Za-z]{0,2}"
+_N = r"\d{1,4}[A-Za-z]{0,2}"  # 4 digits, so "Article 9999" is not read as Article 999
 REF = re.compile(rf"\bart(?:icles?|s?\.)?\s*({_N}(?:\s*(?:,|and|&|vs\.?|versus|or|to|with)\s*(?:art(?:icles?|\.)?\s*)?{_N}\b)*)", re.I)
 CUE = re.compile(r"\b(vs\.?|versus|compare[ds]?|comparison|differences?|differ)\b", re.I)
 
