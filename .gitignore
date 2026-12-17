@@ -6,3 +6,4 @@ cache/
 data/uploads/
 data/collections/
 data/feedback.jsonl
+data/eval/harness/*.mock.*
