@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { BarChart3, BookOpen, Columns3, FileText, Landmark, Menu, MessageSquare, Plus, SquarePen, Trash2 } from 'lucide-react'
 import { api } from './api.js'
 import Chat from './Chat.jsx'
 import Compare from './Compare.jsx'
@@ -47,21 +48,21 @@ export default function App() {
   return (
     <div className={`app ${source ? 'with-panel' : ''}`}>
       <header className="topbar">
-        <button className="icon" aria-label="Open menu" onClick={() => setMenuOpen(true)}>☰</button>
-        <span className="brand-small">📚 Adaptive RAG</span>
-        <button className="icon" aria-label="New chat" onClick={startChat}>✎</button>
+        <button className="icon" aria-label="Open menu" onClick={() => setMenuOpen(true)}><Menu /></button>
+        <span className="brand-small">Adaptive RAG</span>
+        <button className="icon" aria-label="New chat" onClick={startChat}><SquarePen /></button>
       </header>
       {menuOpen && <div className="scrim" onClick={() => setMenuOpen(false)} />}
 
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="brand">
-          <span className="logo">📚</span>
-          <div><b>Adaptive RAG</b><small>Ask your documents</small></div>
+          <span className="logo"><BookOpen /></span>
+          <div><b>Adaptive RAG</b><small>Answers with the page they came from</small></div>
         </div>
-        <button className="new-chat" onClick={startChat}>＋ New chat</button>
+        <button className="new-chat" onClick={startChat}><Plus />New chat</button>
         <nav>
-          {[['chat', '💬 Chat'], ['compare', '⚖️ Compare'], ['scores', '📊 Scores']].map(([p, label]) => (
-            <button key={p} className={page === p ? 'active' : ''} onClick={() => go(p)}>{label}</button>
+          {[['chat', 'Chat', MessageSquare], ['compare', 'Compare', Columns3], ['scores', 'Scores', BarChart3]].map(([p, label, Icon]) => (
+            <button key={p} className={page === p ? 'active' : ''} onClick={() => go(p)}><Icon />{label}</button>
           ))}
         </nav>
 
@@ -75,14 +76,14 @@ export default function App() {
             {collections.map((c) => (
               <li key={c.name} className={collection === c.name ? 'active' : ''}>
                 <button className="link" onClick={() => setCollection(c.name)} title={(c.files || []).join(', ')}>
-                  {c.builtin ? '🏛️' : '📄'} {c.name}
+                  {c.builtin ? <Landmark /> : <FileText />}<span>{c.name}</span>
                   <small>{c.chunks ? `${c.chunks} chunks` : 'built on first use'}</small>
                 </button>
-                {c.deletable && <button className="icon danger" aria-label={`Delete ${c.name}`} onClick={() => remove(c.name)}>🗑</button>}
+                {c.deletable && <button className="icon danger" aria-label={`Delete ${c.name}`} onClick={() => remove(c.name)}><Trash2 /></button>}
               </li>
             ))}
           </ul>
-          <button className="ghost" onClick={() => setUploading(true)}>＋ Add documents</button>
+          <button className="ghost" onClick={() => setUploading(true)}><Plus />Add documents</button>
         </section>
 
         <section className="history">

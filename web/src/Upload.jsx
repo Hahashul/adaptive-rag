@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { X } from 'lucide-react'
 import { api } from './api.js'
 
 const MAX_MB = 50 // same cap as the server (server/api.py MAX_UPLOAD_MB)
@@ -63,7 +64,7 @@ export default function Upload({ onClose, onDone }) {
           <ul className="files">
             {files.map((f, i) => (
               <li key={i}>{f.name} <small>{(f.size / 1024 / 1024).toFixed(1)} MB</small>
-                {!busy && <button type="button" className="icon" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))}>✕</button>}</li>
+                {!busy && <button type="button" className="icon" aria-label={`Remove ${f.name}`} onClick={() => setFiles(files.filter((_, j) => j !== i))}><X /></button>}</li>
             ))}
           </ul>
         )}

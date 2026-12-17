@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getDocument, GlobalWorkerOptions, Util } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { api } from './api.js'
 
 GlobalWorkerOptions.workerSrc = workerUrl
@@ -82,16 +83,16 @@ export default function PdfPanel({ source, onClose }) {
           <b>{source.label}</b>
           <small>{source.file}{source.collection ? ` · ${source.collection}` : ''}</small>
         </div>
-        <button className="icon" aria-label="Close source" onClick={onClose}>✕</button>
+        <button className="icon" aria-label="Close source" onClick={onClose}><X /></button>
       </header>
       {isPdf ? (
         <>
           <div className="pager">
-            <button disabled={pageNo <= 1} onClick={() => setPageNo(pageNo - 1)}>‹</button>
+            <button aria-label="Previous page" disabled={pageNo <= 1} onClick={() => setPageNo(pageNo - 1)}><ChevronLeft /></button>
             <span>Page {pageNo}{pages ? ` of ${pages}` : ''}</span>
-            <button disabled={pages && pageNo >= pages} onClick={() => setPageNo(pageNo + 1)}>›</button>
+            <button aria-label="Next page" disabled={pages && pageNo >= pages} onClick={() => setPageNo(pageNo + 1)}><ChevronRight /></button>
             {pageNo !== source.page && <button className="link" onClick={() => setPageNo(source.page)}>Back to cited page</button>}
-            <a href={`${url}#page=${pageNo}`} target="_blank" rel="noreferrer">Open PDF ↗</a>
+            <a href={`${url}#page=${pageNo}`} target="_blank" rel="noreferrer">Open PDF</a>
           </div>
           <div className="page" ref={wrap}>
             {error ? <div className="state error">{error}</div> : (

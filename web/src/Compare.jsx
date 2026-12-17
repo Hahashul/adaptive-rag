@@ -21,7 +21,7 @@ export default function Compare({ collection, settings, openSource }) {
       <h2>Compare search methods</h2>
       <p className="muted">One question through every method in <b>{collection === 'all' ? 'All documents' : collection}</b>. Retrieval only, no model call.</p>
       <form className="inline-form" onSubmit={run}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. What does Article 21 protect?" aria-label="Question to compare" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="What does Article 21 protect?" aria-label="Question to compare" />
         <button className="primary" disabled={busy}>{busy ? 'Comparing…' : 'Compare'}</button>
       </form>
       {error && <div className="state error">{error}</div>}
@@ -31,7 +31,7 @@ export default function Compare({ collection, settings, openSource }) {
             <div key={k} className={`column ${k}`}>
               <header><b>{label}</b><span className="badge">{res[k].ms.toFixed(0)} ms</span></header>
               {res[k].method && <small className="muted">router picked <b>{res[k].method}</b></small>}
-              {res[k].chunks.length === 0 && <p className="muted">No passages.</p>}
+              {res[k].chunks.length === 0 && <p className="muted">No passages</p>}
               {res[k].chunks.map((c, i) => (
                 <button key={i} className="passage" onClick={() => openSource(sourceOf({ chunks: res[k].chunks, collection }, c))}>
                   <span className="rank">#{i + 1}</span>

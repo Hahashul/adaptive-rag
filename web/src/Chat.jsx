@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { AlertTriangle, ArrowUp, ArrowUpRight, BookOpen, Check, Copy, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { api } from './api.js'
 
 const squeeze = (s) => (s || '').replace(/\s+/g, '').toLowerCase()
@@ -53,7 +54,7 @@ function Sentences({ res, open }) {
 function Conflicts({ res, open }) {
   return res.conflicts.map((c, i) => (
     <div key={i} className="contradiction">
-      <b>⚠️ The sources disagree{c.reason ? `: ${c.reason}` : ''}</b>
+      <b><AlertTriangle />The sources disagree{c.reason ? `: ${c.reason}` : ''}</b>
       <div className="sides">
         {[c.a, c.b].map((side, j) => (
           <button key={j} className="side" onClick={() => open(spanSource(res, side, side.span))}>
@@ -127,9 +128,9 @@ function Answer({ msg, collection, open, fresh }) {
         <span className="badge">{Math.round(res.elapsed_ms)} ms</span>
         <span className="badge">{res.collection === 'all' ? 'All documents' : res.collection}</span>
         <span className="spacer" />
-        <button className="icon" title="Copy answer" onClick={copy}>{copied ? '✓' : '⧉'}</button>
-        <button className={`icon ${thumb === 'up' ? 'on' : ''}`} title="Helpful" onClick={() => rate('up')}>👍</button>
-        <button className={`icon ${thumb === 'down' ? 'on' : ''}`} title="Not helpful" onClick={() => rate('down')}>👎</button>
+        <button className="icon" title="Copy answer" onClick={copy}>{copied ? <Check /> : <Copy />}</button>
+        <button className={`icon ${thumb === 'up' ? 'on' : ''}`} title="Helpful" onClick={() => rate('up')}><ThumbsUp /></button>
+        <button className={`icon ${thumb === 'down' ? 'on' : ''}`} title="Not helpful" onClick={() => rate('down')}><ThumbsDown /></button>
       </div>
       {res.related_articles?.length > 0 && (
         <p className="related">Related: {res.related_articles.map((r, i) => (
@@ -175,29 +176,29 @@ export default function Chat({ chat, collection, collections, settings, update, 
       <div className="messages">
         {!chat.messages.length && (
           <div className="empty">
-            <h1>What do you want to know?</h1>
+            <h1>Ask a question, see <mark>the line that answers it</mark></h1>
             <p className="muted">
               Asking <b>{collection === 'all' ? 'All documents' : collection}</b>
-              {info?.chunks ? ` · ${info.chunks} chunks · ${info.files?.length || 0} file${info.files?.length === 1 ? '' : 's'}` : ''} · answers come with page citations
+              {info?.chunks ? ` · ${info.chunks} chunks · ${info.files?.length || 0} file${info.files?.length === 1 ? '' : 's'}` : ''}
             </p>
             <div className="suggestions">
-              {suggestions.map((q) => <button key={q} onClick={() => ask(q)}>{q}</button>)}
+              {suggestions.map((q) => <button key={q} onClick={() => ask(q)}>{q}<ArrowUpRight /></button>)}
             </div>
           </div>
         )}
         {chat.messages.map((m, i) => m.role === 'user'
           ? <div key={i} className="msg user"><div className="bubble">{m.text}</div></div>
-          : <div key={i} className="msg bot"><div className="avatar">📚</div><div className="body">
+          : <div key={i} className="msg bot"><div className="avatar"><BookOpen /></div><div className="body">
               <Answer msg={m} collection={m.res.collection || collection} open={openSource} fresh={m.id === freshId} />
             </div></div>)}
-        {busy && <div className="msg bot"><div className="avatar">📚</div><div className="body thinking"><span className="dots"><i /><i /><i /></span> Searching the documents…</div></div>}
+        {busy && <div className="msg bot"><div className="avatar"><BookOpen /></div><div className="body thinking"><span className="dots"><i /><i /><i /></span> Searching the documents…</div></div>}
         <div ref={end} />
       </div>
       <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(input) }}>
         <textarea value={input} rows={1} placeholder={`Ask ${collection === 'all' ? 'your documents' : collection}…`} aria-label="Question"
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input) } }} />
-        <button type="submit" disabled={busy || !input.trim()} aria-label="Send">↑</button>
+        <button type="submit" disabled={busy || !input.trim()} aria-label="Send"><ArrowUp /></button>
       </form>
     </div>
   )
