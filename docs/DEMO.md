@@ -4,7 +4,7 @@
 
 1. `cd web && npm install && npm run build && cd ..`, then `python -m server.api` and open http://127.0.0.1:8600.
 2. Add the files in `data/demo/conflicts/` as a collection called **Conflicts demo**.
-3. Ask every demo question once beforehand. This loads the local models and caches the Gemini replies, so the live run is fast and uses no quota.
+3. Ask every demo question once beforehand, with exactly the wording below. This loads the local models and caches the Gemini replies, so the live run is fast and uses no quota. Keep the "quote" wording: the sentence checker often rejects paraphrased answers and shows "not found".
 4. No internet or quota: start the server with `ADAPTIVE_RAG_FAKE_LLM=1`. Say that the answer text is from a mock model; search, checks and highlighting are still real.
 
 ## 3-minute demo
@@ -12,11 +12,11 @@
 | Time | Do | Say |
 |---|---|---|
 | 0:00 | Show the empty chat, collection **Constitution of India** | "You can ask a chatbot about the Constitution, but you can't tell when it's making things up. This answers from the document and shows you the page." |
-| 0:20 | Ask `What does Article 21 say about life and personal liberty?` | "Every answer has a citation: article, part and page. Each sentence is also checked against the source." |
+| 0:20 | Ask `What does Article 21 say about life and personal liberty? Reply with only the sentence from the Article, no introduction.` | "Every answer has a citation: article, part and page. Each sentence is also checked against the source." |
 | 0:45 | Click the supported sentence | "And I don't have to trust it. One click opens the real PDF on page 42 with the line highlighted." |
-| 1:10 | Close the PDF, open **How it thought** | "This is the adaptive part. The question has an article number, so the router chose keyword search. A vague question would get a different method." |
+| 1:10 | Close the PDF, open **How it thought** | "This is the adaptive part. The router looked at the question and chose a search method; here is which one and why. A different question gets a different method." |
 | 1:35 | New chat, ask `Who won the football world cup in 2022?`, open **How it thought** | "Now something that isn't in the document. It searched, saw the results were weak, retried twice, and then said not found. It didn't call the model at all." |
-| 2:05 | Switch to **Conflicts demo**, ask `What attendance is needed to take the final exam?` | "Real folders have old and new versions of the same rule. One rulebook says 65 percent, the other says 75. It shows both instead of silently picking one." |
+| 2:05 | Switch to **Conflicts demo**, set Search method to **Hybrid**, ask `What attendance is needed to take the final exam in 2024? Quote only.` | "Real folders have old and new versions of the same rule. One rulebook says 65 percent, the other says 75. It shows both instead of silently picking one." |
 | 2:30 | Open **Scores** | "We measured it. Adaptive routing matches the best single search method at 94% hit@5 on the test questions. It doesn't beat it, and we say so." |
 | 2:50 | Stay on Scores | "So: answers you can check, a refusal when the answer isn't there, and a warning when your sources disagree." |
 
